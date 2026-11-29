@@ -157,6 +157,7 @@
 
 - 浏览器 `localStorage` 键：`picasso.scriptManager.data.v1`（剧本数据）、`picasso.scriptManager.github.v1`（GitHub 设置，含 token）、`picasso.scriptManager.sync.v1`、`picasso.scriptManager.activeCase.v2`、`picasso.scriptManager.backup.v1`、`picasso.scriptManager.backup.v2`、`picasso.scriptManager.beforeBlocks.v3`。来源：文件（`script-manager.html`）。
 - 默认发布目标：owner `xinruilu24-art`、repo `cct405-prototype`、branch `main`、path `data/script.json`。
+- 提交作者：管理器发布时不指定作者，GitHub 记为 token 所属的账号；谁用自己的 token 发布就算谁的（D29）。xinruilu24-art 是仓库所有者，用自己的 fine-grained token（只授权本仓库，Contents → Read and write）即可编辑和发布。
 - 需要的密钥：只有一个 GitHub Personal Access Token，在管理器「GitHub 设置」里填写，只保存在当前浏览器的 `localStorage`，不进入备份或提交文件。优先用只授权本仓库、Contents → Read and write 的 fine-grained token；读取公开仓库的剧本不需要 token。不要把 token 写进任何仓库文件。来源：文件（`README.md`）。
 
 ### 视觉规范
@@ -198,6 +199,7 @@
 | D26 | C1 公开声明轮换（`index.html` 的 `scriptPost()` / `statementPosts()`）。 | 文档 0.2，用户已同意。 | 2026-11-19 | 用户确认（2026-11-19，文档评论） | 已完成待验收 |
 | D27 | C2 新增条件 `wager`（`index.html` 的 `conditionMet()`、`script-manager.html` 的 `parseEventCondition()`）。 | Day 4 / Day 5 早间问候按是否安排对赌区分。 | 2026-11-19 | 用户确认（2026-11-19，文档评论） | 已完成待验收 |
 | D28 | C3 帖子按当天开始时记下的数值判断（`index.html` 的 `statSnapshot()`、`postConditionMet()`，记录存在 `S.postStats`）。 | 分支帖当天不随数值变化而切换。 | 2026-11-19 | 用户确认（2026-11-19，文档评论） | 已完成待验收 |
+| D29 | 剧本管理器发布时不再把提交作者固定为 abbyabbyZzz，改由 GitHub 记为 token 所属账号（`script-manager.html` 的 `putFile()`）。 | xinruilu24-art 也要用管理器编辑文案，贡献要归到实际发布的人。 | 2026-11-29 | 用户确认（2026-11-29） | 已完成待验收 |
 
 已失效的决定：
 
@@ -292,6 +294,7 @@
 
 ## i. 制作历史（按日期倒序）
 
+- 2026-11-29：剧本管理器发布时不再固定提交作者（D29），方便 xinruilu24-art 用自己的 token 编辑文案。验证：管理器脚本可解析；模拟发布请求，请求体只有 message、content、branch、sha，没有 author。文件：`script-manager.html`、`PROJECT_MEMORY.md`。状态：已完成待验收。
 - 2026-11-19：玩家界面改为英文。新手导览误改成更早的 27 步后，按用户要求改回仓库里已有的 10 步。手机外框不再随左侧面板拉高。玩家可见的弯引号改为半角撇号。文件：`index.html`、`tests/tutorial.test.cjs`、`AGENTS.md`、`PROJECT_MEMORY.md`。状态：已完成待验收。
 
 时间为 commit 本地时间。
