@@ -258,6 +258,18 @@ p{margin:0 0 12px}
 .screen:focus-visible{outline:3px solid var(--focus);outline-offset:-3px}
 .action-result{padding:12px 16px;background:var(--soft);border-bottom:1px solid var(--line);font-size:14px;line-height:1.6}
 .artist-actions{flex-direction:column}
+.v3-actions{max-height:52%;overflow-y:auto}
+.wx-note{margin:0;font-size:13px;color:var(--muted);text-align:center}
+.review-banner{margin:8px 12px 0;padding:8px 10px;border:1px dashed var(--accent);border-radius:6px;background:var(--soft);color:var(--accent);font-size:13px}
+.pin-tag,.locked-tag{display:inline-block;margin-left:6px;padding:0 6px;border-radius:4px;background:var(--soft);color:var(--muted);font-size:11px;font-weight:400}
+.ending-closing{max-width:34em;margin:0;color:var(--muted);white-space:pre-line}
+.v3-reply{flex:none;display:flex;flex-direction:column;gap:8px}
+.v3-reply button{flex:none}
+.v3-reply:not(:last-child){padding-bottom:8px;border-bottom:1px solid var(--hair)}
+.v3-reply-to{margin:0;font-size:12px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.view:has(> .wx-act){display:flex;flex-direction:column}
+.view:has(> .wx-act) > .wx{flex:1 0 auto;min-height:0}
+.view > .wx-act{flex:none}
 /* Time passing: a brief fade for slots, a darker pause for a new day. */
 .time-transition{position:fixed;inset:0;z-index:20;display:grid;place-items:center;padding:24px;background:rgba(58,35,71,.72);color:var(--paper);text-align:center;animation:time-fade 1200ms ease-out both}
 .time-transition-label{font-family:var(--font-head);font-size:32px;line-height:1.4;animation:time-label 1200ms cubic-bezier(.16,1,.3,1) both}
@@ -303,11 +315,13 @@ body:has(.scene-fit){overflow:hidden}
 .status-r{display:inline-flex;align-items:center;gap:6px}
 .status svg{fill:currentColor;display:block}
 .status .ol{fill:none;stroke:currentColor;stroke-width:2}
-.scene .home{flex:none;position:relative;display:block;width:100%;height:22px;margin:0;border:0;border-radius:0;background:var(--paper);cursor:pointer}
-.scene .home::before{content:"";position:absolute;left:50%;top:8px;width:120px;height:6px;margin-left:-60px;border-radius:3px;background:var(--ink)}
-.scene .home:hover{background:var(--soft)}
+.scene .home{flex:none;position:relative;display:flex;align-items:flex-start;justify-content:center;width:100%;height:60px;margin:0;padding:5px 0 0;box-sizing:border-box;border:0;border-top:1px solid var(--hair);border-radius:0;background:var(--paper);cursor:pointer}
+.scene .home-key{display:flex;align-items:center;justify-content:center;width:42px;height:42px;box-sizing:border-box;border:3px solid var(--ink);border-radius:50%;background:var(--soft);box-shadow:0 2px 0 var(--ink)}
+.scene .home-key .px{width:22px;height:22px}
+.scene .home:hover .home-key{background:var(--px-p)}
+.scene .home:active .home-key{transform:translateY(2px);box-shadow:none}
 .scene .home:disabled{cursor:default}
-.scene .home:disabled::before{background:var(--accent)}
+.scene .home:disabled .home-key{opacity:.4;box-shadow:none;background:var(--soft)}
 .side-scene .stage{position:static;display:block;min-height:0;background:none;border:0;box-shadow:none;overflow:visible}
 .deco{position:absolute;z-index:3;pointer-events:none;overflow:visible}
 .deco .ink{stroke:var(--line);stroke-width:5;stroke-linejoin:round}
@@ -359,6 +373,38 @@ body:has(.scene-fit){overflow:hidden}
 .stat-panel .track{height:22px;margin-top:2px;border:3px solid var(--line);border-radius:14px;background:var(--tile-mhs)}
 .stat-panel .fill{border-radius:0 14px 14px 0}
 @media (prefers-reduced-motion:reduce){.bg-lattice{animation:none}.side-mid .evidence-heading::after{transition:none}}
+/* 右侧面板往左挪、加宽、字放大，缩小和手机之间的空隙 */
+/* D47：日期卡右边和下面的面板对齐 */
+.date-card{left:212px}
+.side-mid{left:20px;width:590px;gap:16px;font-size:24px}
+.side-mid .bubble{font-size:19px;padding:10px 16px}
+.side-mid .actions{gap:20px}
+/* D47：两个按钮平分一行，右边和面板对齐 */
+.side-mid .actions .btn{flex:1 1 0;font-size:29px;padding:6px 12px 8px}
+.side-mid .evidence-heading{padding:8px 20px}
+.side-mid .evidence-heading h2{font-size:36px}
+.side-mid .evidence-count{font-size:22px}
+/* D47：面板收矮一点，底部留出空隙（776 高的场景里到 712 为止） */
+.stat-panel .meters{gap:10px;padding:10px 24px 12px}
+.stat-panel .meter-icon svg{width:42px;height:42px}
+.stat-panel .meter-name{font-size:30px}
+.stat-panel .meter-state{font-size:20px}
+.stat-panel .track{height:22px}
+/* 证据清单向左展开，竖直方向放在屏幕中间（D47）：以 .side-mid 为定位参照，中心在窗口中线（--ev-mid，面板坐标；面板顶部是 282），最高 560，不会超出屏幕 */
+.side-mid .evidence-list{position:static}
+.side-mid .evidence-items{left:auto;right:calc(100% + 20px);top:calc(var(--ev-mid, 388px) - 282px);bottom:auto;transform:translateY(-50%);width:460px;max-height:560px}
+.side-mid .evidence-heading::after{transform:rotate(135deg);margin:0 4px 0 8px}
+.side-mid .evidence-list[open] .evidence-heading::after{transform:rotate(-45deg)}
+/* D52：导览提示框放大，并且跟右侧面板一起缩放（--cs 由 positionTutorialCoach 按窗口算出，见 tutorialCoachScale） */
+.tutorial-coach.win{--cs:1;border-width:calc(3px * var(--cs));box-shadow:calc(6px * var(--cs)) calc(6px * var(--cs)) 0 var(--line)}
+.tutorial-coach.win .bar{font-size:calc(22px * var(--cs));padding:calc(6px * var(--cs)) calc(16px * var(--cs))}
+.tutorial-coach.win .bar span:last-child{font-size:calc(18px * var(--cs))}
+.tutorial-coach.win .body{padding:calc(18px * var(--cs)) calc(22px * var(--cs)) calc(16px * var(--cs))}
+.tutorial-coach.win h2{font-size:calc(31px * var(--cs));margin-bottom:calc(10px * var(--cs))}
+.tutorial-coach.win p{font-size:calc(21px * var(--cs));line-height:1.5;margin-bottom:calc(16px * var(--cs))}
+.tutorial-coach.win .tutorial-controls{gap:calc(6px * var(--cs)) calc(24px * var(--cs))}
+.tutorial-coach.win .tutorial-controls .btn{font-size:calc(22px * var(--cs));padding:calc(8px * var(--cs)) calc(24px * var(--cs))}
+.tutorial-coach.win .tutorial-link{font-size:calc(19px * var(--cs))}
 /* day-5 announcement (no wager): Iris's last Pinknote post, comments popping in, meters moving beside it */
 .finale-cover{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:16px;text-align:center;background:var(--eat-soft);color:var(--ink)}
 .finale-cover b{font-family:var(--font-head);font-size:30px;font-weight:400;line-height:1.1}
@@ -433,13 +479,34 @@ body:has(.live-fit){overflow:hidden}
 .dm-btn[data-r="agree"]{background:var(--tile-chat)}
 .dm-btn[data-r="counter"]{background:var(--tile-mhs)}
 .dm-btn[data-r="delete"]{background:var(--tile-xhs)}
+.dm .dm-acts{justify-content:flex-end}
+.dm .dm-btn[data-r="delete"]{flex:none;padding:2px 16px 3px}
 .dm-btn[data-r="cancel"]{flex:none;background:var(--disabled)}
 .dm-btn:hover{background:var(--soft)}
 .dm-btn:active{transform:translate(2px,2px);box-shadow:none}
 .dm-btn:disabled{background:var(--disabled);color:var(--muted);cursor:not-allowed;box-shadow:none}
 .dm-wait{flex:1;font-family:var(--font-pop);font-weight:700;font-size:15px;color:var(--accent)}
 .dm.picking{background:var(--tile-mhs);box-shadow:inset 4px 0 0 var(--accent)}
-.live.slow .dm:not(.picking){opacity:.55}
+.live-sc{flex:none;display:flex;flex-direction:column;gap:8px;max-height:58%;padding:8px 10px;overflow-y:auto;background:var(--paper);border-bottom:4px solid var(--line)}
+.live-sc:empty{display:none}
+.sc{flex:none;border:3px solid var(--line);border-radius:12px;overflow:hidden;background:var(--tile-xhs);box-shadow:3px 3px 0 var(--line);animation:sc-in .3s ease-out both}
+@keyframes sc-in{from{opacity:0;transform:translateY(-12px)}}
+.sc-head{display:flex;align-items:center;gap:8px;padding:3px 8px 4px;background:var(--accent);color:var(--accent-ink);border-bottom:3px solid var(--line);font-family:var(--font-pop);font-weight:600;font-size:14px}
+.sc-head .av{width:26px;height:26px;border-radius:7px;border:2px solid var(--line);font-size:11px}
+.sc-who{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sc-amt{flex:none;padding:0 8px 1px;border:2px solid var(--line);border-radius:8px;background:var(--px-p);color:var(--ink)}
+.sc mark{background:var(--paper)}
+.sc .dm-btn[data-r="skip"]{flex:none;background:var(--paper)}
+.sc-text{margin:0;padding:4px 10px 0;font-size:15px;line-height:1.3}
+.sc .dm-acts{margin-top:4px;padding:0 10px 6px}
+.sc.picking{box-shadow:3px 3px 0 var(--line),inset 0 0 0 3px var(--accent)}
+.sc-result{display:block;padding:4px 10px 6px;font-family:var(--font-pop);font-weight:700;font-size:15px}
+.sc.ok{background:var(--tile-chat);animation:sc-out .5s ease-in 1.2s forwards}
+.sc.ok .sc-head{background:var(--px-g);color:var(--ink)}
+.sc.bad{background:var(--disabled);animation:sc-out .5s ease-in 1.2s forwards}
+.sc.bad .sc-head{background:var(--muted);color:var(--paper)}
+@keyframes sc-out{to{opacity:0;transform:translateX(40px)}}
+@media (prefers-reduced-motion:reduce){.sc,.sc.ok,.sc.bad{animation:none}}
 .dm.out{animation:dm-out .9s ease-in forwards}
 .dm.out .dm-text{text-decoration:line-through}
 @keyframes dm-out{0%,45%{opacity:1;transform:none}100%{opacity:0;transform:translateX(60px)}}
@@ -617,7 +684,8 @@ const PX = {
   bubble: [".kkkkkk.","kwwwwwwk","kwwwwwwk","kwwwwwwk",".kkwkkk.","..kk....","........","........"],
   share: ["....k...","....kk..","kkkkkwk.","kwwwwwwk","kwkkkwk.","kwk.kk..","kwk.k...","kkk....."],
   down: ["..kkkk..","..kwwk..","..kwwk..","kkkwwkkk",".kwwwwk.","..kwwk..","...kk...","........"],
-  downOn: ["..kkkk..","..kbbk..","..kbbk..","kkkbbkkk",".kbbbbk.","..kbbk..","...kk...","........"]
+  downOn: ["..kkkk..","..kbbk..","..kbbk..","kkkbbkkk",".kbbbbk.","..kbbk..","...kk...","........"],
+  home: [".....kk.....","....kppk....","...kppppk...","..kppppppk..",".kppppppppk.","kkkkkkkkkkkk",".kwwwwwwwwk.",".kwwwwwwwwk.",".kwwwkkwwwk.",".kwwkvvkwwk.",".kwwkvvkwwk.",".kkkkkkkkkk."]
 };
 function px(name, size){
   const m = PX[name], n = m.length, rects = [];
@@ -632,8 +700,14 @@ const EVIDENCE = {
   e3: {title: "Layered PSD file", img: "tablet", from: "The artist"},
   e4: {title: "Time-lapse speedpainting video", img: "tablet", video: true, from: "The artist"},
   e5: {title: "Pudding\'s process records from two commissions", from: "YGen · Pudding", text: "Past commission materials from Pudding\n\nFirst commission: process records from the sketch, flat colour and rendering stages.\nSecond commission: process records from sketch to finished piece.\n\nClient\'s statement: I commissioned her twice and got progress shots both times.\n\nThese come from Pudding\'s own past orders. They show how the artist has worked before, but they can\'t stand in for the process record of the disputed order."},
-  e6: {title: "Lime\'s order records", from: "YGen · Lime", text: "Order messages from Lime\n\nClient asked: Could my commission have the same problem?\nMediator replied: Please send your order and messages first. We\'ll check them against what we have.\nClient clarified: She got worried after seeing the dispute, but hasn\'t found any specific problem with her own order.\n\nThis record separates a client\'s worry from a verified problem. It is not an assessment of where the artwork came from."}
+  e6: {title: "Lime\'s order records", from: "YGen · Lime", text: "Lime\'s messages with Iris\n\nLime: Hi Iris! Here are the refs for my half-body commission. No rush!\nIris: Got it, thank you!! I\'ll message you when the sketch is ready.\nLime: I just saw the posts about you... Is my commission going to be okay?\nIris: I\'m so sorry you\'re worried. I draw everything myself, yours included.\nLime: Okay. I checked my order and nothing looks wrong. I just got nervous.\n\nThis record separates a client\'s worry from a verified problem. It is not an assessment of where the artwork came from."}
 };
+// v3 剧本新增的证据（旧剧本不会用到）。
+Object.assign(EVIDENCE, {
+  e8: {title: "The roast duck reference", from: "The artist", text: "Iris used a photo of a roast duck as the reference for the figure\'s waist, then pushed it too far with the liquify tool. The shadows were copied from the shine on the duck skin.\n\nThis explains the \"twisted anatomy\" point, but not the background or the colours."},
+  e9: {title: "The otome game reference", from: "The artist", text: "Iris took her colours from screenshots of an otome game she plays. She thinks the game\'s character art is AI-generated, but she never checked before using it as a reference."},
+  e10: {title: "@ilovePikachu\'s old post", from: "Pinknote", text: "An old free request piece posted by @ilovePikachu. Under it, Iris once commented: \"maybe practise before you post.\"\n\nIt shows a personal history between them. It says nothing about how the commission was made."},
+});
 const FEED_EVIDENCE = ["e1", "e2"].map(id => ({id, ...EVIDENCE[id]}));
 const ARTIST_EVIDENCE = ["e3", "e4"].map(id => ({id, ...EVIDENCE[id]}));
 const LIVESTREAM_RULES = [
@@ -898,7 +972,7 @@ function statDefinition(id){return GAME_RELEASE.stats.find(s=>s.id===id||s.key==
 function statValue(key){const k={opinion:'po',stress:'stress',money:'money'}[key];return k?S[k]:S.extraStats?.[key]??0;}
 function setStat(key,value){const def=statDefinition(key),bounded=Math.max(def?.min??-Infinity,Math.min(def?.max??Infinity,value)),k={opinion:'po',stress:'stress',money:'money'}[key];if(k)S[k]=bounded;else(S.extraStats||={})[key]=bounded;}
 function compareValue(a,op,b){return op==='>='?a>=b:op==='<='?a<=b:op==='>'?a>b:op==='<'?a<b:op==='=='?a===b:op==='!='?a!==b:false;}
-function conditionMet(n,values=null){if(!n)return true;if(n.type==='boolean')return n.value;if(n.type==='not')return !conditionMet(n.value,values);if(n.type==='and')return conditionMet(n.left,values)&&conditionMet(n.right,values);if(n.type==='or')return conditionMet(n.left,values)||conditionMet(n.right,values);if(n.type==='evidence')return S.evidence.some(e=>e.id===n.id);if(n.type==='compare')return compareValue(n.key==='day'?S.day:n.key==='slot'?['morning','afternoon','evening'][S.slot]:values&&Object.hasOwn(values,n.key)?values[n.key]:n.key==='wager'?(S.scheduleLivestream?1:0):statValue(n.key),n.operator,n.value);return false;}
+function conditionMet(n,values=null){if(!n)return true;if(n.type==='boolean')return n.value;if(n.type==='not')return !conditionMet(n.value,values);if(n.type==='and')return conditionMet(n.left,values)&&conditionMet(n.right,values);if(n.type==='or')return conditionMet(n.left,values)||conditionMet(n.right,values);if(n.type==='evidence')return S.evidence.some(e=>e.id===n.id);if(n.type==='flag')return !!S.flags?.[n.name];if(n.type==='compare')return compareValue(n.key==='day'?S.day:n.key==='slot'?['morning','afternoon','evening'][S.slot]:values&&Object.hasOwn(values,n.key)?values[n.key]:n.key==='wager'?(S.scheduleLivestream?1:0):statValue(n.key),n.operator,n.value);return false;}
 // 帖子的 when 按当天开始（即前一天结束）时记下的数值判断，当天数值变化不改变信息流；第 1 天用开局数值。
 function statSnapshot(){const values={wager:S.scheduleLivestream?1:0};for(const d of GAME_RELEASE.stats)values[d.key]=statValue(d.key);return values;}
 function postConditionMet(n){return conditionMet(n,S.postStats||null);}
@@ -908,26 +982,32 @@ function performAction(key){const nodes=actionNodes(key);let cost=0;for(const n 
 function actionCost(key,fallback=0){const nodes=actionNodes(key);return nodes.reduce((sum,n)=>sum+(n.type==='action'?(actionSpec(n.key)?.timeCost??fallback):0),0);}
 
 function requireAction(key){if(actionAvailable(key))return true;note('You can\'t do this right now. Check the time slot, your balance and what the artist needs.');desk();return false;}
-function newState(c){const state=baseNewState(c),artist=releaseCase(c);state.extraStats={};for(const d of GAME_RELEASE.stats){const value=artist?.initialValues[d.id]??d.initial,key={opinion:'po',stress:'stress',money:'money'}[d.key];if(key)state[key]=value;else state.extraStats[d.key]=value}state.bills[0].amount=state.money;state.chat.artist[0].amount=state.money;state.postStats={opinion:state.po,stress:state.stress,money:state.money,...state.extraStats,wager:0};return state;}
+function newState(c){const state=baseNewState(c),artist=releaseCase(c);state.extraStats={};for(const d of GAME_RELEASE.stats){const value=artist?.initialValues[d.id]??d.initial,key={opinion:'po',stress:'stress',money:'money'}[d.key];if(key)state[key]=value;else state.extraStats[d.key]=value}state.bills[0].amount=state.money;state.chat.artist[0].amount=state.money;state.flags={};state.v3={done:{},delivered:{},pending:{},queue:[],seen:{},serial:0,message:0};state.postStats={opinion:state.po,stress:state.stress,money:state.money,...state.extraStats,wager:0};return state;}
 function gamePosts(){return releaseCase()?.posts||[];}
-function runtimePost(entry){
+// 评论可按条件出现（when）、置顶（pinned）、关闭回复（locked）；day: +N 表示帖子发出后第 N 天出现。
+function commentVisible(c,publishedOn=null){if(c.condition&&!conditionMet(c.condition))return false;return c.relDay!==undefined?publishedOn!==null&&publishedOn+c.relDay<=S.day:c.day<=S.day;}
+function runtimePost(entry,publishedOn=null){
  const p=entry.post,m=entry.metadata,all=gamePosts();
- const comments=p.comments.filter(c=>c.day<=S.day).map(c=>{const old=releaseCase()?.posts.flatMap(x=>x.post.comments).find(x=>x.id===c.replyTo);return {id:c.id,who:displayRole(c.author),text:c.text,likes:c.likes,stance:m.id&&releaseCase().commentMetadata?.[c.id]?.stance||c.stance||'accuse',av:0,replyTo:c.replyTo,replyName:old?displayRole(old.author):''}});
- return {...m,id:m.sourceGameId||m.id||entry.id,author:displayRole(p.author),title:entry.title,body:p.body,likes:p.likes,ev:p.evidenceId||m.ev||'',img:m.img||'palette',image:p.image||m.image||'',comments,publishedDay:entry.day,kind:m.kind||'mine',stars:m.stars||0};
+ const comments=p.comments.filter(c=>commentVisible(c,publishedOn)).map(c=>{const old=releaseCase()?.posts.flatMap(x=>x.post.comments).find(x=>x.id===c.replyTo);return {id:c.id,who:displayRole(c.author),text:c.text,likes:c.likes,stance:m.id&&releaseCase().commentMetadata?.[c.id]?.stance||c.stance||'accuse',av:0,replyTo:c.replyTo,replyName:old?displayRole(old.author):'',pinned:!!c.pinned,locked:!!c.locked}}).sort((a,b)=>(b.pinned?1:0)-(a.pinned?1:0));
+ // 正文里的 [if 条件] 行只在条件成立时显示。
+ const body=p.bodyParts?p.bodyParts.filter(x=>!x.condition||conditionMet(x.condition)).map(x=>x.text).join('\n').replace(/\n{3,}/g,'\n\n').trim():p.body;
+ return {...m,id:m.sourceGameId||m.id||entry.id,author:displayRole(p.author),title:entry.title,body,likes:p.likes,ev:p.evidenceId||m.ev||'',img:m.img||'palette',image:p.image||m.image||'',comments,publishedDay:entry.day,kind:m.kind||(v3()&&p.evidenceId?'evidence':'mine'),stars:m.stars||0};
 }
 function publishedTemplate(key,fallback){const e=gamePosts().find(p=>p.metadata.sourceTemplate===key);return e?runtimePost(e):fallback;}
 function availableNotes(){
  const posts=gamePosts();if(!posts.length)return [...finaleNotes(),...(S.day3Accusation?[DAY3_NOTE]:[]),...S.myNotes,...NOTES];
- const feed=posts.filter(p=>!(p.post.publishActions||[]).length&&p.day<=S.day&&p.through>=S.day&&postConditionMet(p.condition)&&p.metadata.sourceTemplate!=='livestream-announcement').map(runtimePost);
+ const feed=posts.filter(p=>!(p.post.publishActions||[]).length&&p.day<=S.day&&p.through>=S.day&&postConditionMet(p.condition)&&p.metadata.sourceTemplate!=='livestream-announcement').map(p=>runtimePost(p));
  // 第三天的新鉴定帖发布后置于信息流首位，与内嵌旧版一致。
  const day3=S.day3Accusation?feed.filter(n=>n.id===DAY3_NOTE.id):[];
- return [...finaleNotes(),...day3,...S.myNotes,...feed.filter(n=>!day3.includes(n))];
+ const all=[...finaleNotes(),...day3,...S.myNotes.map(refreshMine),...feed.filter(n=>!day3.includes(n))];
+ return v3()?v3FeedOrder(all):all;
 }
 function mhsThreads(){
  return MHS_THREADS.map(t=>{const e=gameEvent('chat.client.'+t.id);if(!e)return t;const rows=e.steps.filter(n=>n.type==='say'),ch=e.choices[0],messages=ch?.steps.flatMap(n=>n.type==='say'&&!isRole(n.speaker,'player')?[{text:n.text}]:n.type==='unlockEvidence'?[{ev:n.evidenceId}]:[])||[];return {...t,day:e.day,who:displayRole(rows[0]?.speaker||t.who),lines:rows.map(n=>n.text),reply:ch?{label:ch.text,text:ch.steps.filter(n=>n.type==='say'&&isRole(n.speaker,'player')).map(n=>n.text).join('\n'),messages}:null};});
 }
 function newDay(){
  S.postStats=statSnapshot();
+ if(v3())return v3NewDay();
  if(S.day===3&&!S.day3Accusation){S.day3Accusation=true;performAction('event_day3_accusation');face('sad');if(!appendBlock('artist','chat.day3-accusation'))chatMsg('artist',{id:'day3:new-accusation',who:'her',text:'The account that accused me posted another analysis on Pinknote… More people are doubting me now. Can you take a look? It\'s getting hard to cope.'});S.chatVisible.artist=S.chat.artist.length;chatMsg('artist',{id:'day3:accusation-link',who:'her',type:'card',note:DAY3_NOTE.id});S.app='chat';S.view='thread';S.arg='artist';S.sheet=null;S.unreadChat.artist=0;note('The accuser posted a new analysis. Doubts are growing and the artist is more anxious. She\'s asked you to take a look.');}
  else if(!finaleRoute()){const e=releaseCase()?.events.find(e=>e.catalogId?.startsWith('chat.morning.'+S.day+'.')&&conditionMet(e.condition));if(e)appendBlock('artist',e.catalogId);}
  const friend=!finaleRoute()&&releaseCase()?.events.find(e=>e.catalogId?.startsWith('chat.chloe.'+S.day+'.')&&conditionMet(e.condition));if(friend)appendBlock('friend',friend.catalogId);
@@ -948,7 +1028,7 @@ function directActionAvailable(key,phase=''){
  const a=actionSpec(key);if(!a)return false;
  const slot=phase||(['morning','afternoon','evening'][S.slot]);
  if(S.day<a.dayStart||S.day>a.dayEnd||!(a.kind==='event'||a.timeSlots.includes(slot)))return false;
- if(['request_wager','approve_wager'].includes(key)&&S.day>3)return false;
+ if(['request_wager','approve_wager','set_wager'].includes(key)&&S.day>3)return false;
  if(key==='approve_video'&&a.timeCost>3-S.slot)return false;
  return a.conditions.every(c=>compareValue(statValue(statDefinition(c.statId)?.key),c.operator,c.value));
 }
@@ -962,7 +1042,7 @@ function scriptFlowMessage(node){
 function flowHasUnread(run){return run.channel==='mhs'?S.mhsReplies[run.context.threadId].visible<S.mhsReplies[run.context.threadId].timeline.length:run.hasMessages&&unreadDialogue(run.channel);}
 function showFlowPage(run){
  if(run.channel==='mhs'){S.app='mhs';S.view='msg';S.arg=run.context.threadId;}
- else{S.screen='main';S.app='chat';S.view='thread';S.arg=run.channel;S.unreadChat[run.channel]=0;}
+ else{S.screen='main';S.app=/^ygen:/.test(run.channel)?'mhs':/^dm:/.test(run.channel)?'xhs':'chat';S.view='thread';S.arg=run.channel;S.unreadChat[run.channel]=0;}
  S.sheet=null;
 }
 function appendFlowMessage(run,message){
@@ -986,7 +1066,7 @@ function finishActionFlow(run){
  const next=run.nextScreen,done=run.context.onDone;stopActionFlow();
  if(run.context.kind==='live'&&run.context.response?.counterReply&&done)return done();
  if(S.stress>=100)return ending(6);if(S.po<=0)return ending(7);
- if(next==='vote')return vote();if(next==='live')return livestream();if(next==='finale')return finale();
+ if(next==='vote')return vote();if(next==='live')return v3()?v3StreamReady():livestream();if(next==='finale')return finale();
  if(done)return done();if(S.screen==='live')return livestream();desk();
 }
 function failActionFlow(message){stopActionFlow();note(message);if(S.screen==='live')livestream();else desk();}
@@ -996,7 +1076,7 @@ function beginActionFlow(key,{catalog='',event=null,choice='',choiceId='',steps=
  let selected=choiceId?owner?.choices.find(c=>c.id===choiceId):choice?choiceFor(owner,choice):null;
  if(selected&&!conditionMet(selected.condition)){note('This option isn\'t available right now.');desk();return false;}
  const nodes=steps??(selected?selected.steps:owner?.steps)??[{type:'action',key}];
- const run={steps:nodes,index:0,channel,context,scope:releaseCase().id,serial:0,count:0,wait:'',timer:null,hasMessages:false,nextScreen:'',published:new Map(),executed:new Set(),choices:[]};
+ const run={steps:nodes,index:0,channel,context,scope:releaseCase().id,serial:0,count:0,wait:'',timer:null,hasMessages:false,nextScreen:'',published:new Map(),executed:new Set(),choices:context.choices||[]};
  S.scriptRun=run;S.pendingAction={type:'script'};pumpActionFlow(run,false);return true;
 }
 function statementPosts(){return gamePosts().filter(p=>(p.post.publishActions||[]).some(k=>k==='respond_supported'||k==='respond_doubted'));}
@@ -1010,7 +1090,10 @@ function scriptPost(run,id){
   if(run.published.has(id))return run.published.get(id);
   post={...post,id:post.id==='livestream-announcement'?post.id:'my'+S.myNotes.length,mine:true};
   if(post.id==='livestream-announcement'){const old=S.myNotes.find(n=>n.id===post.id);if(old)return old;}
+  // v3：Iris 发的证明帖等记下来源和发布日，之后按天补上评论；{evidence} 换成发帖时已收集的证据。
+  if(v3()){post.entryId=entry.id;post.publishedOn=S.day;post.publishedDay=S.day;post.reviewCondition=entry.post.reviewCondition||null;post.comments=runtimePost(entry,S.day).comments;if(post.body.includes('{evidence}'))post.body=post.body.replace('{evidence}',S.evidence.length?S.evidence.map(e=>'• '+e.title).join('\n'):'(Nothing collected yet.)');}
   S.myNotes.unshift(post);run.published.set(id,post);
+  if(v3()&&post.id==='livestream-announcement'){const ev=postEvidence(post.id);if(ev&&!S.evidence.some(e=>e.id===ev.id))S.evidence.push(ev);}
   if(run.context.kind==='wager'){S.app='xhs';S.view='note';S.arg=post.id;}
   if(entry.metadata.sourceTemplate==='process-video')note('The process video is up. People have a better chance to see how she works.');
   return post;
@@ -1060,13 +1143,13 @@ function applyFlowAction(run,key){
  run.executed.add(key);
  if(resolved.counterReply)recordEvidenceCounterReply(run);
  const c=run.context;
- if(key==='approve_wager')S.scheduleLivestream=true;
+ if(key==='approve_wager'||key==='set_wager')S.scheduleLivestream=true;if(key==='set_wager'&&S.money!==before)S.bills.unshift({text:'Livestream wager stake',amount:S.money-before});
  if(key==='stream_start')S.streamStarted=true;
  if(key==='collect_evidence'&&c.evidence&&!S.evidence.some(e=>e.id===c.evidence.id))S.evidence.push(c.evidence);
  if(key==='like_post'&&c.postId)S.noteLikes[c.postId]=!S.noteLikes[c.postId];
  if(['like_comment','downvote_comment'].includes(key)&&c.commentId){const target=key==='like_comment'?'up':'down';S.votes[c.commentId]=S.votes[c.commentId]===target?'':target;}
  if(key.startsWith('order_')&&c.food)S.bills.unshift({text:'MiMieat '+c.food.name,amount:S.money-before});
- if(['reply_support','rebut_evidence','rebut_irrelevant_evidence','rebut_no_evidence'].includes(originalKey)&&c.reply){if(!S.usedComments.includes(c.reply.id))S.usedComments.push(c.reply.id);S.replies[c.reply.id]=c.reply.text;}
+ if(['reply_support','rebut_evidence','rebut_irrelevant_evidence','rebut_no_evidence'].includes(originalKey)&&c.reply){if(!S.usedComments.includes(c.reply.id))S.usedComments.push(c.reply.id);S.replies[c.reply.id]=c.reply.text;if(S.flags)S.flags.defended=true;}
  if(resolved.result||c.result)note(resolved.result||c.result);return a.timeCost;
 }
 function pauseForActionTime(run,cost){
@@ -1077,8 +1160,9 @@ function pauseForActionTime(run,cost){
  };
  // 评论、公开回应等没有聊天台词的操作先短暂保留结果，仍会自动转场。
  if(run.context.inline&&!run.hasMessages&&run.context.kind!=='rest'){
-  desk();if(run.context.reply)[...$app.querySelectorAll('[data-comment-id]')].find(e=>e.dataset.commentId===run.context.reply.id)?.scrollIntoView({block:'center'});run.timer=setTimeout(advance,RESULT_HOLD_MS);
- }else advance();
+  desk();if(run.context.reply)centerInView([...$app.querySelectorAll('[data-comment-id]')].find(e=>e.dataset.commentId===run.context.reply.id));run.timer=setTimeout(advance,RESULT_HOLD_MS);
+ }else if(run.hasMessages&&S.screen==='main'&&run.context.kind!=='rest'){run.wait='tap';run.resume=advance;v3TapNote(!!run.context.result);desk();scrollChatToEnd();focusPhone();}
+ else advance();
 }
 function pumpActionFlow(run,reveal=false){
  if(S.scriptRun!==run||run.wait)return;
@@ -1101,7 +1185,8 @@ function pumpActionFlow(run,reveal=false){
     const a=actionSpec(n.key);if((run.nextScreen==='vote'||run.nextScreen==='finale')&&a?.timeCost>0){finishActionFlow(run);return;}
     const cost=applyFlowAction(run,n.key);
     if(cost){pauseForActionTime(run,cost);return;}
-   }else if(n.type==='effect')setStat(n.key,statValue(n.key)+n.delta);
+   }else if(n.type==='effect'){if(!v3Muted(run,n))setStat(n.key,statValue(n.key)+n.delta);}
+   else if(n.type==='flag')S.flags[n.name]=n.value;
    else if(n.type==='showPost')scriptPost(run,n.postId);
    else if(n.type==='jump'){
     if(n.target==='END'){run.index=run.steps.length;break;}
@@ -1114,15 +1199,17 @@ function pumpActionFlow(run,reveal=false){
    }
   }
   if(run.index===run.steps.length&&!flowHasUnread(run)){
+   // @auto 选项：读完后自动走第一个条件成立的分支，玩家看不到按钮。
+   if(run.choices.length&&run.choices.every(c=>c.auto)){const ch=run.choices.find(c=>conditionMet(c.condition));run.choices=[];if(ch){run.steps=ch.steps;run.index=0;return pumpActionFlow(run,false);}}
    if(run.choices.length){run.wait='choice';S.pendingAction={type:'scriptChoice'};showFlowPage(run);desk();return;}
    finishActionFlow(run);return;
   }
   if(flowHasUnread(run))showFlowPage(run);desk();if(run.hasMessages){scrollChatToEnd();focusPhone();}
  }catch(error){failActionFlow(error.message);}
 }
-function readActionFlow(){const run=S.scriptRun;if(!run||run.wait)return;if(flowHasUnread(run))revealFlowMessage(run);else pumpActionFlow(run,true);}
-function scriptChoiceButtons(){const run=S.scriptRun;return '<div class="wx-act artist-actions">'+run.choices.map((c,i)=>'<button data-script-choice="'+i+'" '+(conditionMet(c.condition)?'':'disabled')+'>'+esc(c.text)+'</button>').join('')+'</div>';}
-function chooseScriptChoice(index){const run=S.scriptRun,ch=run?.choices[index];if(!ch||!conditionMet(ch.condition))return;run.steps=ch.steps;run.index=0;run.choices=[];run.wait='';S.pendingAction={type:'script'};pumpActionFlow(run,false);}
+function readActionFlow(){const run=S.scriptRun;if(run?.wait==='tap'){const resume=run.resume;run.wait='time';run.resume=null;v3TapNoteDone();return resume?.();}if(!run||run.wait)return;if(flowHasUnread(run))revealFlowMessage(run);else pumpActionFlow(run,true);}
+function scriptChoiceButtons(){const run=S.scriptRun;return '<div class="wx-act artist-actions">'+run.choices.map((c,i)=>v3TopicLinkHidden(c)?'':'<button data-script-choice="'+i+'" '+(conditionMet(c.condition)?'':'disabled')+'>'+esc(c.text)+'</button>').join('')+'</div>';}
+function chooseScriptChoice(index){const run=S.scriptRun,ch=run?.choices[index];if(!ch||!conditionMet(ch.condition)||v3TopicLinkHidden(ch))return;{const t=v3TopicLink(ch);if(t)S.v3.done[t.id]=true;}run.steps=ch.steps;run.index=0;run.choices=[];run.wait='';S.pendingAction={type:'script'};pumpActionFlow(run,false);}
 
 /* 各 App 只负责选择入口；所有数值和时段均由上面的同一个执行器结算。 */
 function runCommentReply(cid,kind,evidenceId,text){
@@ -1135,6 +1222,7 @@ function runCommentReply(cid,kind,evidenceId,text){
 function collect(e){if(S.tutorial?.phase==='tour'||!e||S.evidence.some(x=>x.id===e.id))return;beginActionFlow('collect_evidence',{context:{inline:true,kind:'collect',evidence:e,result:'Saved: '+e.title+'. Added to Evidence.'}});}
 function forward(id){
  if(S.tutorial?.phase==='tour'||S.pendingAction||S.pendingTime||!artistReady())return;
+ if(v3()&&v3Forward(id))return;
  const n=findNote(id);if(!n)return;const repeated=S.forwarded.includes(id),key=repeated?'forward_repeat':n.kind==='accuse'?'forward_accuse':n.kind==='support'?'forward_support':'forward_other',catalog=repeated?'chat.forward-repeat':'chat.forward.'+(n.kind==='support'?0:n.kind==='accuse'?1:n.kind==='rules'?3:2);
  S.sheet=null;chatMsg('artist',{id:'forward:'+id,who:'me',type:'card',note:id});if(!repeated)S.forwarded.push(id);
  go('chat','thread','artist');beginActionFlow(key,{catalog,context:{kind:'forward',result:'You shared the post with the artist.'}});
@@ -1149,6 +1237,8 @@ function replyMhs(id){
 }
 function act(key){
  if(S.pendingAction||S.pendingTime||S.tutorial?.phase!=='done')return;
+ if(key==='chat'&&v3()){S.unreadChat.artist=0;return go('chat','thread','artist');}
+ if(key==='video'&&v3()&&!irisOnline()){note('Iris is offline in the mornings. Ask her in the afternoon or evening.');return desk();}
  if(key==='rest')return beginActionFlow('rest',{context:{inline:true,kind:'rest',result:'You let one time slot pass.'}});
  if(key==='respond'){const e=gameEvent('system.respond'),c=e?.choices.find(c=>conditionMet(c.condition)),action=c?.steps.find(n=>n.type==='action')?.key||'respond_doubted';return beginActionFlow(action,{event:e,choiceId:c?.id,context:{inline:true,kind:'respond',result:action==='respond_supported'?'You posted a public statement. Some people are more willing to believe you.':'You posted a public statement, but people only got more suspicious.'}});}
  if(!artistReady())return;
@@ -1156,6 +1246,304 @@ function act(key){
  if(key==='video'){if(3-S.slot<actionCost('approve_video',2)){note('There isn\'t enough time left today to make a process video.');return desk();}return beginActionFlow('request_video',{catalog:'chat.video',context:{kind:'videoRequest',onDone:()=>{S.pendingAction={type:'videoDecision'};desk();scrollChatToEnd();focusPhone();}}});}
  if(key==='announce'){if(S.scheduleLivestream||!directActionAvailable('request_wager')){note('A livestream wager isn\'t possible right now (too late or not enough balance).');return desk();}return beginActionFlow('request_wager',{catalog:'chat.wager',context:{kind:'wagerRequest',onDone:()=>{S.pendingAction={type:'wagerDecision'};desk();scrollChatToEnd();focusPhone();}}});}
 }
+
+/* ---- v3 剧本：按条件解锁的对话 ----
+   剧本管理器里的 thread / start / arrive / label / cost / until / expires / missed / forward / repeat 字段在这里执行：
+   - thread：iris（MiChat 里的 Iris）、chloe、ygen:名字（咪画师）、dm:名字（小粉书私信）。
+   - start: topic 是玩家主动发起的话题按钮（cost 默认 1）；incoming 是对方先发来的消息，读和回复都免费（cost 默认 0：剧情必须出现的对话不占行动点）；
+     morning 在每天开始时自动执行；slot 在每个时段结束时执行；jump 只由其他 block 跳转进入。
+   - arrive: night 的消息在前一天结束时判断条件，第二天早上送达。白天要回复的消息在同一个对话里每个时段最多来一条，其余顺延到下一个时段（最后一天的不顺延）。
+   - expires: N 表示送达后第 N 天结束前不回就过期（0 = 当天），过期时执行 missed 指向的 block；through 之后也会过期。
+   - forward：把这篇帖子转给 Iris 时播放的对话（1 个行动点，包含后面的证据对话）。
+   - Iris 早上不在线：早上不能和她开新话题或转发帖子。
+   - 信任（trust）低于 35 且 P4 已出现时，和 Iris 聊天不再减压，聊完压力 +6；她不再交心（shut_out）后每次聊完压力 +8。
+   只有发布的剧本里有这些字段时才进入 v3 模式；内嵌的旧剧本不受影响。 */
+const V3_GUIDE = [
+  {title: "Talk to people", actions: [
+    {name: "Pick a topic with Iris", cost: "1 action", effect: "New topics appear in MiChat as you learn more. Iris is offline in the mornings."},
+    {name: "Answer a message", cost: "Free", effect: "Reading and replying to a message someone sent you is free. Some messages expire if you wait too long."},
+    {name: "YGen clients", cost: "Free", effect: "Clients write to you on YGen. Reading and answering them is free."}
+  ]},
+  {title: "Pinknote", actions: [
+    {name: "Read posts and save evidence", cost: "Free", effect: "Use the star at the bottom of a post. Saved items go into your Evidence list."},
+    {name: "Reply to a comment", cost: "1 action", effect: "Thank a supporter or answer a doubt with evidence that fits. Arguing with nothing to show makes people more suspicious."},
+    {name: "Share a post with Iris", cost: "1 action", effect: "She reads it and you talk it over. The chat that follows is included. Sharing posts about her case opens new topics with her."}
+  ]},
+  {title: "Look after Iris", actions: [
+    {name: "Order takeout", cost: "Money + 1 action", effect: "Milk tea, noodles or cake. Each eases her stress by a different amount."}
+  ]},
+  {title: "Time and Day 5", actions: [
+    {name: "Next time slot", cost: "1 action", effect: "There is one action per time slot: morning, afternoon and evening."},
+    {name: "Livestream wager", cost: "$50 when announced", effect: "It has to be set by the end of Day 3. The $50 stake is paid the moment the announcement goes up, and the announcement is added to your Evidence."},
+    {name: "Day 5", cost: "No actions", effect: "If the wager was announced, Iris draws live. Otherwise her stress decides how it ends."}
+  ]}
+];
+function v3(){const c=S&&releaseCase();if(!c)return false;if(c.__v3===undefined)Object.defineProperty(c,'__v3',{value:c.events.some(e=>e.thread||e.start||e.forward),enumerable:false});return c.__v3;}
+function v3Events(){return releaseCase()?.events||[];}
+function v3Event(id){return v3Events().find(e=>e.id===id);}
+function v3ThreadKey(k){return /^(ygen|dm):/.test(k||'');}
+function v3Channel(e){const t=e?.thread||'';return t==='iris'?'artist':t==='chloe'?'friend':t;}
+function v3ThreadName(k){return displayRole(String(k).replace(/^(ygen|dm):/,''));}
+function ensureChannel(k){if(!S.chat[k])S.chat[k]=[];if(S.unreadChat[k]===undefined)S.unreadChat[k]=0;if(S.chatVisible[k]===undefined)S.chatVisible[k]=0;}
+function irisOnline(){return S.slot>0;}
+function v3Moody(){return !!S.flags.shut_out||(!!S.flags.p4&&statValue('trust')<35);}
+function v3Muted(run,n){return !!run.context.v3&&v3Channel(run.context.v3)==='artist'&&n.key==='stress'&&n.delta<0&&v3Moody();}
+function v3Open(e){return S.day>=e.day&&S.day<=(e.through??e.day)&&conditionMet(e.condition)&&(!e.untilCondition||conditionMet(e.untilCondition))&&(e.repeat||!S.v3.done[e.id]);}
+function v3Topics(k){return v3Events().filter(e=>e.start==='topic'&&v3Channel(e)===k&&!S.v3.pending[e.id]&&v3Open(e));}
+function v3Unread(prefix){return Object.keys(S.unreadChat).filter(k=>k.startsWith(prefix)).reduce((sum,k)=>sum+(S.unreadChat[k]||0),0);}
+function v3News(lines){const tick=S.day+':'+S.slot;S.last=(S.v3.newsTick===tick&&S.last?S.last+' ':'')+lines.join(' ');S.v3.newsTick=tick;}
+function v3Message(n,block){return {id:'v3:'+block.id+':'+(S.v3.message++),who:isRole(n.speaker,'player')?'me':'her',...(isRole(n.speaker,'system')?{type:'sys'}:{}),speaker:n.speaker,text:n.text};}
+function v3Apply(n){
+ if(n.type==='effect')setStat(n.key,statValue(n.key)+n.delta);
+ else if(n.type==='flag')S.flags[n.name]=n.value;
+ else if(n.type==='unlockEvidence'&&EVIDENCE[n.evidenceId]&&!S.evidence.some(e=>e.id===n.evidenceId))S.evidence.push({id:n.evidenceId,...EVIDENCE[n.evidenceId]});
+}
+/* 不需要玩家操作的 block（早上、时段结束、送达的消息、过期）在这里一次执行完；遇到需要玩家选的选项就停下并返回。 */
+function v3Exec(e,{channel=v3Channel(e)}={}){
+ const chat=e.blockType!=='system'&&!!channel,news=[];let block=e,steps=e.steps||[],guard=0;
+ while(++guard<60){
+  let target=null;
+  for(const n of steps){
+   if(n.type==='jump'){target=n.target;break;}
+   if(n.type==='say'){if(chat)chatMsg(channel,v3Message(n,block));else news.push(n.text);continue;}
+   if(n.type==='unlockEvidence'&&chat){chatMsg(channel,{id:'v3:'+block.id+':file:'+n.evidenceId,who:'her',type:'pic',ev:n.evidenceId});continue;}
+   // 对话里的 @show_post 显示成帖子卡片，点开进小粉书。
+   if(n.type==='showPost'&&chat){const p=gamePosts().find(x=>x.post.id===n.postId||x.id===n.postId||x.eventId===n.postId||x.metadata.sourceGameId===n.postId);if(p){const mine=S.myNotes.find(x=>x.entryId===p.id);chatMsg(channel,{id:'v3:'+block.id+':post:'+n.postId,who:'her',type:'card',note:mine?mine.id:runtimePost(p).id});}continue;}
+   v3Apply(n);
+  }
+  if(target==='END')break;
+  if(target){const t=v3Event(target);if(!t)break;block=t;steps=t.steps||[];continue;}
+  const choices=block.choices||[];
+  if(choices.length&&choices.every(c=>c.auto)){const ch=choices.find(c=>conditionMet(c.condition));if(!ch)break;steps=ch.steps;block={...block,choices:[]};continue;}
+  if(choices.length){if(news.length)v3News(news);return {from:block.id};}
+  break;
+ }
+ if(news.length)v3News(news);
+ return null;
+}
+function v3DeliverOne(e){
+ S.v3.delivered[e.id]=true;const channel=v3Channel(e);ensureChannel(channel);
+ const rest=v3Exec(e,{channel});
+ if(!rest){S.v3.done[e.id]=true;return;}
+ // 记下这个对话在哪个时段送达过要回复的来信（回复不花时间，所以按送达算，不按「还没回」算）。
+ S.v3.asked=S.v3.asked||{};S.v3.asked[channel]=S.day+':'+S.slot;
+ // 第 5 天直接进直播或公告帖：要回复的消息直接算没回。
+ if(S.day===5)return v3Expire(e);
+ S.v3.pending[e.id]={day:S.day,slot:S.slot,from:rest.from,last:S.chat[channel].at(-1)?.id};
+}
+function v3Expire(e){delete S.v3.pending[e.id];S.v3.done[e.id]=true;const missed=e.missed&&v3Event(e.missed);if(missed)v3Exec(missed);}
+// 夜里排队的消息早上送达；但早间事件已经写进同一个对话时，改到当天晚上再来，不和早间事件、下午的消息挤在一起。
+function v3FlushQueue(){
+ const queue=S.v3.queue,busy=S.v3.morningThread;S.v3.queue=[];S.v3.deferred=S.v3.deferred||[];
+ for(const id of queue){const e=v3Event(id);if(!e||S.v3.delivered[id])continue;if(busy&&busy.day===S.day&&S.slot===0&&S.day<5&&v3Channel(e)===busy.channel){S.v3.deferred.push(id);continue;}v3DeliverOne(e);}
+}
+/* 空闲时（每次刷新界面）检查有没有新消息送达。 */
+function v3Deliver(force=false){
+ if(!v3()||S.finale||S.screen!=='main')return;
+ if(!force&&(S.scriptRun||S.pendingAction||S.pendingTime))return;
+ // 让给早间事件的消息：晚上先送达，当晚其他要回复的消息按节奏顺延。
+ if(S.slot===2&&S.v3.deferred?.length){const list=S.v3.deferred;S.v3.deferred=[];for(const id of list){const e=v3Event(id);if(e&&!S.v3.delivered[id])v3DeliverOne(e);}}
+ v3FlushQueue();
+ for(const e of v3Events()){
+  if(e.start!=='incoming'||e.arrive==='night'||S.v3.delivered[e.id]||!v3Open(e))continue;
+  if(v3Channel(e)==='artist'&&!irisOnline())continue;
+  // 同一个对话里同一时段只来一条要回复的消息，其余顺延到下一个时段；到了最后一天的消息不顺延。
+  if((e.choices||[]).length&&S.day<(e.through??e.day)&&(S.v3.asked?.[v3Channel(e)]===S.day+':'+S.slot||Object.entries(S.v3.pending).some(([id,p])=>v3Channel(v3Event(id))===v3Channel(e)&&p.day===S.day&&p.slot===S.slot)))continue;
+  v3DeliverOne(e);
+ }
+}
+function v3SlotPassed(){if(!v3())return;for(const e of v3Events())if(e.start==='slot'&&S.day>=e.day&&S.day<=(e.through??e.day)&&conditionMet(e.condition))v3Exec(e);}
+function v3Night(){
+ if(!v3())return;
+ // 晚上被跳过（例如两个时段的行动）时，让出来的消息改到第二天早上送达。
+ if(S.v3.deferred?.length){S.v3.queue.push(...S.v3.deferred.filter(id=>!S.v3.queue.includes(id)));S.v3.deferred=[];}
+ for(const [id,p] of Object.entries(S.v3.pending)){const e=v3Event(id);if(!e)continue;const last=Math.min(e.through??5,e.expires!==undefined?p.day+e.expires:Infinity);if(S.day>=last||(e.untilCondition&&!conditionMet(e.untilCondition)))v3Expire(e);}
+ for(const e of v3Events())if(e.start==='incoming'&&e.arrive==='night'&&!S.v3.delivered[e.id]&&!S.v3.done[e.id]&&!S.v3.queue.includes(e.id)&&S.day+1>=e.day&&S.day+1<=(e.through??5)&&conditionMet(e.condition))S.v3.queue.push(e.id);
+}
+// 早间事件写进某个对话（带 thread 的聊天 block）时，新的一天自动打开那个对话。
+function v3ShowThread(k){S.sheet=null;S.unreadChat[k]=0;S.app=/^dm:/.test(k)?'xhs':/^ygen:/.test(k)?'mhs':'chat';S.view='thread';S.arg=k;}
+function v3NewDay(){
+ let open=null;
+ for(const e of v3Events())if(e.start==='morning'&&v3Open(e)){S.v3.done[e.id]=true;v3Exec(e);if(e.blockType!=='system'&&v3Channel(e))open=v3Channel(e);}
+ if(open){S.v3.morningThread={channel:open,day:S.day};v3ShowThread(open);}
+ // 第 4 天夜里送达的消息第 5 天无法回复，立刻结算。
+ if(S.day===5)v3FlushQueue();
+}
+function v3Run(e,{steps=null,choices=null}={}){
+ const channel=v3Channel(e),cost=e.cost??(e.start==='incoming'?0:1);ensureChannel(channel);
+ return beginActionFlow('',{event:e,steps:steps??e.steps,channel,context:{kind:'v3',v3:e,cost,choices:choices??e.choices,onDone:()=>v3Finish(e,cost,channel)}});
+}
+function v3Start(id){
+ const e=v3Event(id);
+ if(!e||S.scriptRun||S.pendingAction||S.pendingTime||S.tutorial?.phase!=='done')return;
+ if(v3Channel(e)==='artist'&&!irisOnline()){note('Iris is offline in the mornings. Try again in the afternoon or evening.');return desk();}
+ if(!v3Open(e)||S.day>4){note('This conversation isn\'t available right now.');return desk();}
+ v3Run(e);
+}
+function v3Reply(id,index){
+ const p=S.v3.pending[id],e=v3Event(id),source=v3Event(p?.from)||e,ch=source?.choices[index];
+ if(!p||!ch||!conditionMet(ch.condition)||S.scriptRun||S.pendingAction||S.pendingTime||S.tutorial?.phase!=='done')return;
+ if(e.untilCondition&&!conditionMet(e.untilCondition))return;
+ if(unreadDialogue(v3Channel(e)))return;
+ delete S.v3.pending[id];
+ v3Run(e,{steps:ch.steps,choices:[]});
+}
+function v3Finish(e,cost,channel){
+ if(!e.repeat)S.v3.done[e.id]=true;delete S.v3.pending[e.id];
+ if(channel==='artist'){if(S.flags.shut_out)setStat('stress',S.stress+8);else if(S.flags.p4&&statValue('trust')<35)setStat('stress',S.stress+6);}
+ if(S.stress>=100)return ending(6);if(S.po<=0)return ending(7);
+ if(!cost){desk();scrollChatToEnd();focusPhone();return;}
+ // 先让玩家读完这段对话（包括最后一句），点一下手机再过时间（D47）。
+ S.pendingAction={type:'v3Time',cost};v3TapNote(false);desk();scrollChatToEnd();focusPhone();
+}
+const V3_TAP_ON='Tap the phone to continue. Time moves on after that.';
+// 等待点击时右边提示「点手机继续」（keep：把刚出的结果留在提示前面，例如外卖）；点了以后换回原来的提示，不留过时的话。
+function v3TapNote(keep){S.tapNoteBase=S.last||'';note((keep&&S.last?S.last+' ':'')+V3_TAP_ON);}
+function v3TapNoteDone(){if(String(S.last||'').endsWith(V3_TAP_ON))S.last=S.tapNoteBase||'';S.tapNoteBase=null;}
+// 点手机：结束等待，开始过时间。
+function v3ReleaseTime(){const cost=S.pendingAction?.cost||0;S.pendingAction=null;v3TapNoteDone();if(S.stress>=100)return ending(6);if(S.po<=0)return ending(7);consume(cost,v3AfterTime);}
+function v3AfterTime(next){
+ S.v3.openGroup=null;
+ if(S.stress>=100)return ending(6);if(S.po<=0)return ending(7);
+ if(next==='live')return v3StreamReady();if(next==='finale')return finale();if(next==='vote')return vote();
+ desk();
+}
+function v3StreamReady(){
+ S.v3.streamReady=true;S.app='chat';S.view='thread';S.arg='artist';S.sheet=null;S.unreadChat.artist=0;
+ note('Day 5. Iris is getting ready to go live. Read her messages, then join the stream.');
+ desk();scrollChatToEnd();focusPhone();
+}
+function v3EntryFor(noteId){return gamePosts().find(p=>(p.metadata.sourceGameId||p.metadata.id||p.id)===noteId);}
+function v3MarkRead(noteId){const e=v3EntryFor(noteId);if(e){S.flags['read:'+e.post.id]=true;S.flags['read:'+e.id]=true;}}
+function v3Forward(noteId){
+ if(!irisOnline()){S.sheet=null;note('Iris is offline in the mornings. Share it with her in the afternoon or evening.');desk();return true;}
+ const entry=v3EntryFor(noteId),conv=entry&&v3Events().find(e=>e.forward&&(e.forward===entry.post.id||e.forward===entry.id)&&v3Open(e));
+ if(!conv)return false;
+ S.sheet=null;chatMsg('artist',{id:'forward:'+noteId+':'+S.v3.message++,who:'me',type:'card',note:noteId});if(!S.forwarded.includes(noteId))S.forwarded.push(noteId);
+ S.app='chat';S.view='thread';S.arg='artist';S.unreadChat.artist=0;
+ v3Run(conv);return true;
+}
+// D51：帖子按出现的先后排序，最新的在最上面。每次刷新界面（desk）都会调用 availableNotes()，给刚出现的帖子（包括玩家自己发的）记下序号；同一次出现的按原来的顺序。
+function v3FeedOrder(notes){
+ const fresh=notes.filter(n=>S.v3.seen[n.id]===undefined);
+ if(fresh.length){S.v3.serial++;fresh.forEach(n=>S.v3.seen[n.id]=S.v3.serial);}
+ return notes.map((n,i)=>[n,i]).sort((a,b)=>(S.v3.seen[b[0].id]-S.v3.seen[a[0].id])||a[1]-b[1]).map(x=>x[0]);
+}
+// D51：对话里每天第一条消息前显示分隔。D56：改成每个时段一条「Day N · Morning / Afternoon / Evening」。
+// 消息在 chatMsg 里记下送达的那天和时段（没记的沿用上一条）；剧本里自己写的「Day N」系统行就当作那个时段的分隔，不重复。
+function v3DayLines(messages){
+ if(!v3())return messages;
+ const out=[],shown=new Set();let day=1,slot=0;
+ for(const m of messages){
+  day=m.day??day;slot=m.slot??slot;
+  const key=day+':'+slot,label='Day '+day+(SLOTS[slot]?' · '+SLOTS[slot]:'');
+  const own=m.type==='sys'&&/^Day \d+$/.test(String(m.text||'').trim());
+  if(own){if(shown.has(key))continue;shown.add(key);out.push({...m,text:label});continue;}
+  if(!shown.has(key)){shown.add(key);out.push({type:'sys',text:label,divider:true});}
+  out.push(m);
+ }
+ return out;
+}
+function refreshMine(n){if(!n.entryId)return n;const e=gamePosts().find(p=>p.id===n.entryId);return e?{...n,comments:runtimePost(e,n.publishedOn).comments}:n;}
+// D49：转发是解锁话题的主要办法，导览里的「Share a post」改成指向指控帖（P1，和第一步打开的是同一篇），并说明转发会打开新话题。
+// D52：导览提示框跟着画面一起缩放。D53：整体缩小约 15%。D54：用户要求再小 20%（k×0.96，限制在 0.6–1.12）。
+function tutorialCoachScale(){const k=Math.min(window.innerWidth/SCENE_W,(window.innerHeight-18)/SCENE_H);return Math.max(.6,Math.min(1.12,k*.96));}
+function v3TutorialSteps(steps){
+ const accusation=steps.find(s=>s.title==='Reply to a comment')?.arg;
+ return steps.filter(s=>s.action!=='[data-compose]'&&!s.previewMhs).map(s=>s.title==='Talk to the artist'?{...s,text:'In MiChat, answer Iris and pick topics to talk about. Answering her is free; starting a topic uses one action. Sharing posts with her opens new topics.',action:null}:s.title==='Share a post'?{...s,...(accusation?{view:'note',arg:accusation,action:'[data-share='+JSON.stringify(accusation)+']'}:{}),text:'Share posts with Iris to talk them over. Each share takes one action. Sharing posts about her case is how new topics open up, so try this accusation post first.'}:s)
+  // D61：看完证据后再加一步，说明证据用在哪里：回复质疑的评论；安排了直播对赌的话，第 5 天直播里也用它反驳弹幕。
+  .flatMap(s=>s.title==='Review your evidence'?[s,{title:'Use your evidence',text:'Evidence is what makes a reply convincing. When you reply to a doubting comment, pick a piece that answers what it questions. If you set up the livestream wager, you\'ll use the same evidence on Day 5 to answer doubts during the stream.',app:'home',target:'[data-tour-target="evidence"]',previewEvidence:true}]:[s]);
+}
+function endingTitle(n){
+ const lines=eventLines('system.ending.'+n)||[];
+ if(!v3()||lines.length<2)return `<h1>${esc(blockText('system.ending.'+n,ENDINGS[n]))}</h1>`;
+ return `<h1>${esc(lines[0].text)}</h1><p class="ending-closing">${esc(lines.slice(1).map(l=>l.text).join('\n'))}</p>`;
+}
+/* ---- v3 的消息界面：Iris 的话题按钮、咪画师和小粉书私信的对话 ---- */
+// keep(id,p)：只取符合条件的待回复消息。
+function v3ReplyButtons(k,keep=null){
+ const buttons=[];
+ for(const [id,p] of Object.entries(S.v3.pending)){
+  const e=v3Event(id);if(!e||v3Channel(e)!==k||(keep&&!keep(id,p))||(e.untilCondition&&!conditionMet(e.untilCondition)))continue;
+  const source=v3Event(p.from)||e;
+  source.choices.forEach((ch,i)=>{if(!ch.auto)buttons.push(`<button data-v3-reply="${esc(id)}" data-v3-choice="${i}" ${conditionMet(ch.condition)?'':'disabled'}>${esc(ch.text)}</button>`);});
+ }
+ return buttons;
+}
+// 回复按钮固定在对话底部的按钮栏里，读完这条对话里的消息后才出现。
+// 有好几条没回的来信，或者要回的那条已经不是最新一条消息时，按钮上方引用它回复的那句话。
+function v3ReplyReady(k){const phase=S.tutorial?.phase;return phase!=='intro'&&phase!=='outro'&&phase!=='tour'&&!unreadDialogue(k)&&!S.pendingTime&&!S.pendingAction&&!S.scriptRun&&S.day<5;}
+function v3ReplyBlock(k){
+ if(!v3ReplyReady(k))return [];
+ const groups=Object.entries(S.v3.pending).map(([id,p])=>({p,buttons:v3ReplyButtons(k,x=>x===id)})).filter(g=>g.buttons.length);
+ const latest=(S.chat[k]||[]).slice(0,S.chatVisible[k]).at(-1)?.id;
+ return groups.map(({p,buttons})=>{
+  const m=p.last&&(S.chat[k]||[]).find(x=>x.id===p.last),text=m?.text||'';
+  const quote=text&&(groups.length>1||p.last!==latest)?`<p class="v3-reply-to">Replying to: "${esc(text.length>60?text.slice(0,57).trimEnd()+'...':text)}"</p>`:'';
+  return `<div class="v3-reply">${quote}${buttons.join('')}</div>`;
+ });
+}
+// 打开咪画师或小粉书私信的对话时，对方已经发来的消息直接显示，不用再点一下（正在进行的对话除外）。
+function v3RevealSent(k){
+ ensureChannel(k);if(S.scriptRun?.channel===k)return;
+ for(const m of S.chat[k].slice(S.chatVisible[k]))if(m.type==='pic'&&m.ev&&EVIDENCE[m.ev]&&!S.evidence.some(e=>e.id===m.ev))S.evidence.push({id:m.ev,...EVIDENCE[m.ev]});
+ S.chatVisible[k]=S.chat[k].length;
+}
+// 有要回复的来信时，按钮栏里只放回复选项；回完以后才出现话题、过程视频和「早上不在线」的提示。
+// D55：话题组。选项里「-> 某个话题」的叫话题链接：话题当前不能问（条件、日期、已问过）时不显示，选了就记为已问。
+// start: jump、带 label、选项全是话题链接的 block 是一个话题组：MiChat 底部只显示一个组按钮，点进去列出组里当前能问的话题。
+function v3TopicLink(c){const j=c?.steps?.[0];if(!v3()||j?.type!=='jump')return null;const t=v3Event(j.target);return t?.start==='topic'?t:null;}
+function v3TopicLinkHidden(c){const t=v3TopicLink(c);return !!t&&(!v3Open(t)||!!S.v3.pending[t.id]);}
+function v3TopicGroups(){return v3Events().filter(e=>e.start==='jump'&&e.label&&(e.choices||[]).length&&e.choices.every(c=>v3TopicLink(c)));}
+function v3GroupOf(id){return v3TopicGroups().find(g=>g.choices.some(c=>v3TopicLink(c).id===id));}
+function v3ArtistActions(){
+ if(S.day>=5)return S.v3.streamReady&&!S.streamStarted?`<div class="wx-act artist-actions"><button data-v3-live>Join the livestream</button></div>`:'';
+ const offline=!irisOnline(),replies=v3ReplyBlock('artist'),buttons=[];
+ if(replies.length)return `<div class="wx-act artist-actions v3-actions">${replies.join('')}</div>`;
+ const topics=v3Topics('artist'),group=S.v3.openGroup&&v3TopicGroups().find(g=>g.id===S.v3.openGroup);
+ if(group){
+  const items=group.choices.map(v3TopicLink).filter(t=>topics.includes(t));
+  if(items.length)return `<div class="wx-act artist-actions v3-actions">${offline?'<p class="wx-note">Iris is offline in the mornings.</p>':''}${items.map(t=>`<button data-v3-topic="${esc(t.id)}" ${offline?'disabled':''}>${esc(t.label||t.title)}</button>`).join('')}<button data-v3-group-back>Back</button></div>`;
+  S.v3.openGroup=null;
+ }
+ const shown=new Set();
+ for(const e of topics){
+  const g=v3GroupOf(e.id);
+  if(g){if(!shown.has(g.id)){shown.add(g.id);buttons.push(`<button data-v3-group="${esc(g.id)}" ${offline?'disabled':''}>${esc(g.label)}</button>`);}continue;}
+  buttons.push(`<button data-v3-topic="${esc(e.id)}" ${offline?'disabled':''}>${esc(e.label||e.title)}</button>`);
+ }
+ const video=gameEvent('chat.video');
+ if(video&&conditionMet(video.condition)){const left=3-S.slot;buttons.push(`<button data-a="video" ${offline||left<2?'disabled':''}>${left<2?'Not enough time left today for a process video':'Ask her to make a process video (2 time slots)'}</button>`);}
+ if(!replies.length&&!buttons.length)return '';
+ return `<div class="wx-act artist-actions v3-actions">${offline&&buttons.length?'<p class="wx-note">Iris is offline in the mornings.</p>':''}${buttons.join('')}</div>`;
+}
+function v3Row(m,her){
+ if(m.type==='sys')return `<div class="sys-line">${esc(m.text)}</div>`;
+ const me=m.who==='me';let inner=`<div class="bub">${esc(m.text)}</div>`;
+ if(m.type==='card'){const n=findNote(m.note);inner=n?`<button class="share-card" data-note="${esc(n.id)}">${pic(n.img)}<div>${esc(n.title)}<small>Open in Pinknote</small></div></button>`:`<div class="bub">[Post]</div>`;}
+ if(m.type==='pic')inner=`<div class="pic-msg">${evidenceMedia({id:m.ev,...EVIDENCE[m.ev]})}</div>`;
+ return `<div class="bub-row ${me?'me':''}">${me?`<img class="av sq av-img" src="${AVATARS.me}" alt="Me">`:her}${inner}</div>`;
+}
+function v3ThreadView(k,app){
+ ensureChannel(k);
+ const name=v3ThreadName(k),her=avatarOf(name,null,'sq'),waiting=unreadDialogue(k);
+ const rows=v3DayLines(S.chat[k].slice(0,S.chatVisible[k])).map(m=>v3Row(m,her)).join('');
+ let actions='';
+ if(!waiting&&!S.pendingTime){
+  if(S.pendingAction?.type==='scriptChoice'&&S.scriptRun?.channel===k)actions=scriptChoiceButtons();
+  else if(!S.pendingAction&&S.day<5){const replies=v3ReplyBlock(k),buttons=replies.length?[]:v3Topics(k).map(e=>`<button data-v3-topic="${esc(e.id)}">${esc(e.label||e.title)}</button>`);if(replies.length||buttons.length)actions=`<div class="wx-act artist-actions v3-actions">${replies.join('')}${buttons.join('')}</div>`;}
+ }
+ const back=app==='mhs'?`<button class="back" data-mhs="msg" aria-label="Back">‹</button>`:`<button class="back" data-dms aria-label="Back">‹</button>`;
+ return `<div class="wx"><div class="topbar">${back}<span class="grow">${esc(name)}</span></div><div class="thread">${rows||'<div class="sys-line">No messages yet.</div>'}</div></div>${actions}`;
+}
+function v3ThreadList(prefix){
+ const keys=[...new Set(v3Events().filter(e=>e.thread?.startsWith(prefix)).map(e=>e.thread))].filter(k=>S.chat[k]?.length||v3Topics(k).length);
+ if(!keys.length)return '<div class="sys-line">No messages yet.</div>';
+ return keys.map(k=>{const m=S.chat[k]?.at(-1),name=v3ThreadName(k);return `<button class="row-item" data-v3-thread="${esc(k)}">${avatarOf(name,null,'sq')}<span class="grow"><span class="t">${esc(name)}</span><br><span class="s">${m?esc(lastText(m)):'Start a conversation'}</span></span>${S.unreadChat[k]?`<span class="dot">${S.unreadChat[k]}</span>`:''}</button>`;}).join('');
+}
+// D50：剧本里没有小粉书私信时，小粉书底部不显示 Messages（私信功能留在引擎里，剧本以后加 dm: 对话会自动出现）。
+function v3HasDms(){return v3Events().some(e=>/^dm:/.test(e.thread||''));}
+function v3Dms(){return `<div class="topbar"><button class="back" data-feed aria-label="Back">‹</button><span class="grow">Messages</span></div>${v3ThreadList('dm:')}`;}
 
 /* ---- 状态 ---- */
 let S;
@@ -1238,11 +1626,14 @@ function meters(){
     <div class="meter meter-po" data-tour-target="opinion"><span class="meter-icon">${px("heart", 40)}</span><div class="meter-body"><div class="meter-top"><span class="meter-name">Public Opinion</span><span class="meter-state">${opinion}</span></div><div class="track"><div class="fill po" style="transform:scaleX(${S.po/100})"></div></div></div></div>`;
 }
 function chatMsg(who, m){
+  ensureChannel(who);
+  if (m.day == null) m.day = S.day;
+  if (m.slot == null) m.slot = S.slot;
   S.chat[who].push(m);
   if (m.who === "me") S.chatVisible[who] = S.chat[who].length;
-  if (!(S.app === "chat" && S.view === "thread" && S.arg === who)) S.unreadChat[who] += 1;
+  if (!((S.app === "chat" || v3ThreadKey(who)) && S.view === "thread" && S.arg === who)) S.unreadChat[who] += 1;
 }
-function unreadMhs(){ return mhsThreads().filter(t => t.day <= S.day && !S.mhsRead.includes(t.id)).length; }
+function unreadMhs(){ if (v3()) return v3Unread("ygen:"); return mhsThreads().filter(t => t.day <= S.day && !S.mhsRead.includes(t.id)).length; }
 function unreadWx(){ return S.unreadChat.artist + S.unreadChat.friend; }
 function evidenceMedia(e, cls){
   if (e.text) return `<div class="evidence-document"><b>${esc(e.title)}</b><p>${esc(e.text)}</p></div>`;
@@ -1276,6 +1667,7 @@ function beginCase(c){
   S.app = "chat"; S.view = "thread"; S.arg = "friend";
   S.tutorial = {phase: "intro", message: 0, step: 0};
   appendBlock("artist","chat.artist-greeting",{skipSystem:true});
+  if (v3()) v3Deliver(true);
   chatMsg("friend", {id: "greeting", who: "her", text: openingMessages()[0]});
   S.chatVisible.friend = S.chat.friend.length;
   note("Chloe sent you a message.");
@@ -1311,7 +1703,8 @@ function keepActionGuide(){
   }
   S.chatVisible.friend = S.chat.friend.length;
 }
-function tutorialSteps(){
+function tutorialSteps(){ const steps = legacyTutorialSteps(); return v3() ? v3TutorialSteps(steps) : steps; }
+function legacyTutorialSteps(){
   const phone = '[data-tour-target="phone"]';
   const notes = availableNotes();
   const post = notes.find(n => n.comments.length && n.id === "n1") || notes.find(n => n.comments.length);
@@ -1437,7 +1830,7 @@ function revealTourTarget(){
   }
   positionTutorialCoach();
   const rect = focus.getBoundingClientRect(), coach = $tutorial.firstElementChild;
-  const bottom = window.innerWidth <= 980 ? coach.getBoundingClientRect().top - 12 : window.innerHeight - 12;
+  const bottom = window.innerWidth <= 980 && !document.querySelector(".scene-fit") ? coach.getBoundingClientRect().top - 12 : window.innerHeight - 12;
   if (rect.top < 12 || rect.bottom > bottom){
     window.scrollBy({top: rect.top + rect.height / 2 - (bottom + 12) / 2, behavior: "instant"});
   }
@@ -1461,9 +1854,10 @@ function positionTutorialCoach(){
   const coach = $tutorial.firstElementChild, target = $app.querySelector(".tour-focus");
   if (!coach || !target) return;
   const rect = target.getBoundingClientRect(), margin = 12;
-  const width = Math.min(320, window.innerWidth - 2 * margin);
+  const cs = tutorialCoachScale(), width = Math.min(Math.round(440 * cs), window.innerWidth - 2 * margin);
+  coach.style.setProperty("--cs", cs.toFixed(3));
   coach.style.width = width + "px";
-  const height = coach.offsetHeight, mobile = window.innerWidth <= 980;
+  const height = coach.offsetHeight, mobile = window.innerWidth <= 980 && !document.querySelector(".scene-fit");
   const maxLeft = window.innerWidth - width - margin, maxTop = window.innerHeight - height - margin;
   /* Phone targets: put the coach just right of the phone. Panel targets: put it left of the target, in the gap before the panel. */
   const phoneRect = target.closest(".phone")?.getBoundingClientRect();
@@ -1472,6 +1866,7 @@ function positionTutorialCoach(){
     : rect.left >= width + 2 * margin ? rect.left - width - margin : rect.right + margin;
   coach.style.left = Math.max(margin, Math.min(left, maxLeft)) + "px";
   coach.style.top = (mobile ? maxTop : Math.max(margin, Math.min(rect.top, maxTop))) + "px";
+  { const c = coach.getBoundingClientRect(); if (!mobile && c.left < rect.right && c.right > rect.left && c.top < rect.bottom && c.bottom > rect.top){ const above = rect.top - height - margin, below = rect.bottom + margin; if (above >= margin) coach.style.top = above + "px"; else if (below <= maxTop) coach.style.top = below + "px"; } }
   document.body.style.setProperty("--coach-height", height + "px");
 }
 if (typeof window !== "undefined"){
@@ -1508,6 +1903,7 @@ function focusPhone(){ $app.querySelector(".screen")?.focus({preventScroll: true
 function readPhone(){
   if (!S || S.screen !== "main" || S.tutorial?.phase === "tour" || S.sheet) return;
   if(S.scriptRun)return readActionFlow();
+  if(S.pendingAction?.type==='v3Time')return v3ReleaseTime();
   if (S.tutorial?.phase === "intro") return continueIntro();
   if (S.app === "mhs" && S.view === "msg" && unreadMhsDialogue()){
     const t = mhsThreads().find(t => t.id === S.arg), reply = S.mhsReplies[t.id];
@@ -1519,7 +1915,7 @@ function readPhone(){
     if(reply.visible===t.reply.messages.length&&actionCost("reply_mhs"))return queueTime(actionCost("reply_mhs"));
     desk(); scrollChatToEnd(); focusPhone(); return;
   }
-  if (S.app === "chat" && S.view === "thread"){
+  if ((S.app === "chat" || v3ThreadKey(S.arg)) && S.view === "thread"){
     const k = S.arg;
     if (unreadDialogue(k)){
       const m = S.chat[k][S.chatVisible[k]];
@@ -1567,7 +1963,7 @@ function queueTime(slots){
   const state = S, token = actionResultToken;
   const view = document.getElementById("view"), scrollTop = view?.scrollTop || 0;
   desk();
-  const next = document.getElementById("view"); if (next) next.scrollTop = scrollTop;
+  const next = document.getElementById("view"); if (next && S.view !== "thread") next.scrollTop = scrollTop;
   focusPhone();
   actionResultTimer = setTimeout(() => {
     if (S !== state || token !== actionResultToken || !S.pendingTime) return;
@@ -1581,9 +1977,9 @@ function renderPhoneInteraction(){
   const screen = $app.querySelector(".screen");
   if (!screen) return;
   const phase = S.tutorial?.phase;
-  const inChat = S.app === "chat" && S.view === "thread";
+  const inChat = (S.app === "chat" || v3ThreadKey(S.arg)) && S.view === "thread";
   const inMhsDialogue = S.app === "mhs" && S.view === "msg" && unreadMhsDialogue();
-  const readable = phase === "intro" || phase === "outro" || S.pendingTime || inMhsDialogue || (inChat && (unreadDialogue(S.arg) || S.pendingAction));
+  const readable = phase === "intro" || phase === "outro" || S.pendingTime || inMhsDialogue || (inChat && (unreadDialogue(S.arg) || S.pendingAction)) || S.pendingAction?.type === "v3Time" || S.scriptRun?.wait === "tap";
   if (readable){
     screen.tabIndex = 0;
     screen.setAttribute("role", "group");
@@ -1608,6 +2004,7 @@ function fitScene(){
   if (typeof window === "undefined" || !document.documentElement?.style) return;
   const k = Math.min(window.innerWidth / SCENE_W, (window.innerHeight - 18) / SCENE_H);
   document.documentElement.style.setProperty("--k", (Math.floor(Math.max(.1, k) * 10000) / 10000).toString());
+  { const kk = Math.floor(Math.max(.1, k) * 10000) / 10000, sideTop = window.innerHeight - SCENE_H * kk; document.documentElement.style.setProperty("--ev-mid", ((window.innerHeight / 2 - sideTop) / (1.4 * kk)).toFixed(1) + "px"); }
   const lk = Math.min(window.innerWidth / LIVE_W, window.innerHeight / LIVE_H);
   document.documentElement.style.setProperty("--lk", (Math.floor(Math.max(.1, lk) * 10000) / 10000).toString());
 }
@@ -1633,6 +2030,13 @@ function sceneMarkup(phone, side){
   return `<div class="scene-wrap"><div class="scene-fit"><div class="scene"><div class="phone-rig">${phone}<img class="phone-art" src="${PHONE_ART}" alt="" aria-hidden="true"></div></div></div><div class="side-fit"><div class="side-scene">${sceneDecor()}${side}</div></div></div>`;
 }
 /* Layout distance from the top of a scroll container, unaffected by the phone's tilt and scaling. */
+/* D66：只滚动手机里的页面，把元素放到页面中间（scrollIntoView 会连外层的手机画面一起滚）。 */
+if (typeof document !== "undefined" && typeof document.fonts?.addEventListener === "function") document.fonts.addEventListener("loadingdone", chatStickNow);
+function centerInView(el){
+  const view = document.getElementById("view");
+  if (!el || !view || !view.contains?.(el)) return;
+  view.scrollTop = Math.max(0, offsetIn(el, view) + el.offsetHeight / 2 - view.clientHeight / 2);
+}
 function offsetIn(el, container){
   let y = 0;
   for (let n = el; n && n !== container; n = n.offsetParent) y += n.offsetTop;
@@ -1655,6 +2059,7 @@ function elementQuad(el){
 }
 if (typeof window !== "undefined" && window.addEventListener){
   window.addEventListener("resize", () => { fitScene(); buildBgShapes(); });
+  window.addEventListener("scroll", () => { if ((window.scrollX || window.scrollY) && document.querySelector(".scene-fit")) window.scrollTo(0, 0); });
   document.addEventListener("toggle", event => { if (event.target?.classList?.contains("evidence-list") && S?.tutorial?.phase !== "tour") evidenceOpen = event.target.open; }, true);
 }
 
@@ -1662,10 +2067,13 @@ if (typeof window !== "undefined" && window.addEventListener){
 function go(app, view, arg){ S.app = app; S.view = view || ""; S.arg = arg || ""; S.sheet = null; desk(); }
 function desk(){
   S.screen = "main";
+  if (v3()) { v3Deliver(); availableNotes(); }
+  // D66：重画前记下当前页面和滚动位置；重画的还是同一页（App、页面、对象都没变）时，非聊天页回到原来的位置
+  const keepView = document.getElementById("view"), keepKey = keepView?.dataset?.k, keepTop = keepView?.scrollTop || 0;
   $app.innerHTML = sceneMarkup(`<div class="phone" data-tour-target="phone"><div class="screen">
       ${phoneStatus(CLOCK[S.slot], "Day " + S.day)}
       <div class="view" id="view">${S.pendingTime ? `<div class="action-result" role="status">${esc(S.last)}</div>` : ""}${screen()}</div>${S.sheet || ""}</div>
-      <button class="home" id="home" aria-label="Back to home screen"></button></div>`,
+      <button class="home" id="home" aria-label="Back to home screen"><span class="home-key">${px("home", 20)}</span></button></div>`,
     `<section class="stage" aria-label="Artist">${dateCard(S.day, SLOTS[S.slot])}
       <div class="side-mid">${S.last ? `<div class="bubble">${esc(S.last)}</div>` : ""}
         ${S.finale ? finaleSide() : `<div class="actions"><button class="btn" data-a="chat">Chat with her</button><button class="btn" data-a="rest">Next time slot</button></div>`}
@@ -1673,15 +2081,45 @@ function desk(){
         <div class="stat-panel hud"><div class="meters">${meters()}</div></div></div></section>`);
   wire();
   renderPhoneInteraction();
+  { const v = document.getElementById("view"); if (v?.dataset){ const k = `${S.app}|${S.view}|${S.arg}`; v.dataset.k = k; if (k === keepKey && S.view !== "thread") v.scrollTop = keepTop; } }
+  stickChatToEnd();
   renderTutorial();
   if (S.finale) finaleRendered();
+}
+let chatStick = null;
+/* D66：聊天页贴底。玩家自己往上翻离开底部（view._free）时不拉回来，直到下一次重画。 */
+function chatStickNow(){
+  const v = typeof document !== "undefined" ? document.getElementById("view") : null;
+  if (v && v._stick && !v._free && S?.screen === "main" && S.view === "thread") v.scrollTop = v.scrollHeight;
+}
+function stickChatToEnd(){
+  chatStick?.disconnect?.(); chatStick = null;
+  if (S?.screen !== "main" || S.view !== "thread" || S.tutorial?.phase === "tour") return;
+  const view = document.getElementById("view"); if (!view) return;
+  scrollChatToEnd();
+  // D66：字体（中文字体分块下载）、图片、翻译让内容在滚到底以后又变高时，继续贴住最底下：
+  // ResizeObserver 盯着内容大小；字体块下载完（document.fonts 的 loadingdone，在文件末尾注册）和中文版翻译完（下面的 Promise）各再贴一次。
+  view._stick = true;
+  if (typeof view.addEventListener === "function"){
+    let userAt = -1e9;
+    const mark = () => { userAt = performance.now(); };
+    ["wheel", "touchstart", "touchmove", "pointerdown", "keydown"].forEach(type => view.addEventListener(type, mark, {passive: true}));
+    view.addEventListener("scroll", () => { if (performance.now() - userAt < 1000) view._free = view.scrollHeight - view.clientHeight - view.scrollTop > 40; }, {passive: true});
+  }
+  Promise.resolve().then(chatStickNow);
+  if (typeof ResizeObserver === "function"){
+    chatStick = new ResizeObserver(chatStickNow);
+    chatStick.observe(view);
+    [...view.children].forEach(el => chatStick.observe(el));
+  }
+  (view.querySelectorAll ? [...view.querySelectorAll("img")] : []).forEach(img => { if (!img.complete) img.addEventListener("load", chatStickNow, {once: true}); });
 }
 function screen(){
   const a = S.app;
   if (a === "home") return `<div class="springboard"><div class="icons">
-    ${icon("xhs", "Pinknote")}${icon("mhs", "YGen", unreadMhs())}${icon("eat", "MiMieat")}
+    ${icon("xhs", "Pinknote", v3() ? v3Unread("dm:") : 0)}${icon("mhs", "YGen", unreadMhs())}${icon("eat", "MiMieat")}
     ${icon("chat", "MiChat", unreadWx())}${icon("set", "Settings")}</div></div>`;
-  if (a === "xhs") return S.view === "note" ? (S.arg === FINALE_ID ? finaleNote() : xhsNote(S.arg)) : S.view === "compose" ? xhsCompose() : xhsFeed();
+  if (a === "xhs") return S.view === "note" ? (S.arg === FINALE_ID ? finaleNote() : xhsNote(S.arg)) : S.view === "dms" ? v3Dms() : S.view === "thread" ? v3ThreadView(S.arg, "xhs") : S.view === "compose" ? xhsCompose() : xhsFeed();
   if (a === "mhs") return mhs();
   if (a === "eat") return eat();
   if (a === "chat") return S.view === "thread" ? wxThread(S.arg) : S.view === "me" ? wxMe() : wxList();
@@ -1700,7 +2138,7 @@ function xhsFeed(){
   return `<div class="topbar"><span class="grow" style="text-align:center">Discover</span></div>
     <div class="feed">${notes.map(n => `<button class="card" data-note="${esc(n.id)}">${n.image ? `<img class="shot" src="${esc(n.image)}" alt="">` : pic(n.img, "shot")}
       <div class="ct">${esc(n.title)}</div><div class="cm">${avatarOf(n.author, n.av)}<span class="n">${esc(n.author)}</span>${px(S.noteLikes[n.id] ? "heart" : "heartO", 12)}${n.likes + (S.noteLikes[n.id] ? 1 : 0)}</div></button>`).join("")}</div>
-    <div class="xnav"><button class="tab">Home</button><button class="plus" data-compose aria-label="New post">+</button><button class="tab" data-app="home">Exit</button></div>`;
+    <div class="xnav"><button class="tab">Home</button>${v3() ? (v3HasDms() ? `<button class="tab" data-dms>Messages${v3Unread("dm:") ? ` (${v3Unread("dm:")})` : ""}</button>` : "") : `<button class="plus" data-compose aria-label="New post">+</button>`}<button class="tab" data-app="home">Exit</button></div>`;
 }
 function findNote(id){
   if (S.tutorial?.phase === "tour" && tutorialSteps()[S.tutorial.step].previewAnnouncement && id === "livestream-announcement") return makeWagerAnnouncement();
@@ -1716,19 +2154,20 @@ function postEvidence(id){
 function collectPost(id){ const evidence = postEvidence(id); if (evidence) collect(evidence); }
 function xhsNote(id){
   const n = findNote(id), liked = !!S.noteLikes[id];
+  if (v3()) v3MarkRead(id);
   const replyCount=n.comments.filter(c=>S.replies[c.id]).length+n.comments.filter(c=>S.counterReplies[c.id]).length;
   const collectible = postEvidence(id);
   const starred = collectible && S.evidence.some(e => e.id === collectible.id);
   return `<div class="topbar"><button class="back" data-feed aria-label="Back">‹</button>${avatarOf(n.author, n.av)}<span class="grow">${esc(n.author)}</span></div>
     ${n.image ? `<img class="note-img" src="${esc(n.image)}" alt="">` : pic(n.img, "note-img")}
-    <div class="note-body"><div class="nt">${esc(n.title)}</div><p>${esc(n.body)}</p><div class="tags">${esc(n.tags)}</div><div class="ndate">${n.kind === "rules" ? "Public rules for this case · adapted for the game" : n.publishedDay ? `Posted on Day ${n.publishedDay}` : n.mine ? "Just now" : "2 days ago"}</div></div>
+    ${n.reviewCondition && conditionMet(n.reviewCondition) ? `<div class="review-banner" role="status">Under review: this post was reported. Nobody else can see it right now.</div>` : ""}<div class="note-body"><div class="nt">${esc(n.title)}</div><p>${esc(n.body)}</p><div class="tags">${esc(n.tags)}</div><div class="ndate">${n.kind === "rules" ? "Public rules for this case · adapted for the game" : n.publishedDay ? `Posted on Day ${n.publishedDay}` : n.mine ? "Just now" : "2 days ago"}</div></div>
     <div class="ccount">${n.comments.length+replyCount} comments</div>
     ${n.comments.map(c => {
       const v = S.votes[c.id], used = S.usedComments.includes(c.id);
-      return `<div class="cmt" data-comment-id="${esc(c.id)}">${avatarOf(c.who, c.av)}<div class="cb"><div class="cn">${esc(c.who)}</div><div class="ctext">${c.replyName ? `<small>Replying to ${esc(c.replyName)}: </small>` : ""}${esc(c.text)}</div>
+      return `<div class="cmt" data-comment-id="${esc(c.id)}">${avatarOf(c.who, c.av)}<div class="cb"><div class="cn">${esc(c.who)}${c.pinned ? `<span class="pin-tag">Pinned</span>` : ""}</div><div class="ctext">${c.replyName ? `<small>Replying to ${esc(c.replyName)}: </small>` : ""}${esc(c.text)}</div>
         <div class="cact"><button class="ghost ${v === "up" ? "on" : ""}" data-up="${esc(c.id)}">${px(v === "up" ? "heart" : "heartO", 14)}${c.likes + (v === "up" ? 1 : 0)}</button>
         <button class="ghost" data-down="${esc(c.id)}" aria-label="Downvote">${px(v === "down" ? "downOn" : "down", 14)}</button>
-        <button class="ghost" data-reply="${esc(c.id)}" ${used ? "disabled" : ""}>${used ? "Replied" : "Reply"}</button></div>
+        ${c.locked ? `<span class="locked-tag">Replies off</span>` : `<button class="ghost" data-reply="${esc(c.id)}" ${used ? "disabled" : ""}>${used ? "Replied" : "Reply"}</button>`}</div>
         ${S.replies[c.id] ? `<div class="reply">You: ${esc(S.replies[c.id])}</div>` : ""}${counterReplyMarkup(S.counterReplies[c.id])}</div></div>`;
     }).join("") || `<div class="cmt"><span class="cn">No comments yet</span></div>`}
     <div class="nbar"><span class="say">Say something…</span>
@@ -1772,6 +2211,7 @@ function legacyBeforeSequence_replyMhs(id){
   desk(); scrollChatToEnd(); focusPhone(); return true;
 }
 function mhs(){
+  if (v3() && S.view === "thread") return v3ThreadView(S.arg, "mhs");
   const tab = S.view || "msg";
   const ch = CHARACTERS[S.char];
   let body = "";
@@ -1790,7 +2230,7 @@ function mhs(){
       ${S.scriptRun?.channel === "mhs" && S.scriptRun.wait === "choice" ? scriptChoiceButtons() : ""}${t.reply && !replied ? `<div class="wx-act"><button data-mhs-reply="${t.id}">${esc(t.reply.label)}</button></div>` : ""}`;
     return body;
   }
-  if (tab === "msg") body = mhsThreads().filter(t => t.day <= S.day).slice().reverse().map(t => `<button class="row-item" data-mthread="${t.id}">${avatarOf(t.who, t.id.charCodeAt(1), "sq")}
+  if (tab === "msg") body = v3() ? v3ThreadList("ygen:") : mhsThreads().filter(t => t.day <= S.day).slice().reverse().map(t => `<button class="row-item" data-mthread="${t.id}">${avatarOf(t.who, t.id.charCodeAt(1), "sq")}
       <span class="grow"><span class="t">${esc(t.who)}</span><br><span class="s">${esc(t.lines[0])}</span></span>${S.mhsRead.includes(t.id) ? "" : `<span class="dot">1</span>`}</button>`).join("");
   if (tab === "artist") body = `<div class="banner" style="background-image:url(${IMG.pouch})"></div>
     <div class="prof">${avatar(-1, "lg")}<h2 style="margin-top:6px">${esc(ch.name)}</h2>
@@ -1813,7 +2253,7 @@ function eat(){
 /* ---- MiChat ---- */
 const WX_NAMES = {get artist(){ return artistChatName(); }, get friend(){ return displayRole("Chloe"); }};
 function actionGuide(){
-  const groups = [
+  const groups = v3() ? V3_GUIDE : [
     {title: "Collect evidence", actions: [{name: "Save a post or the wager announcement", cost: "Free", effect: "Use the star at the bottom of a post. The full content goes into your Evidence list. The wager announcement can only be saved after it\'s posted."}, {name: "Reply to YGen clients", cost: "Free", effect: "Reply at the bottom of a message to ask for order or process records. Tap the phone to read replies one by one; files go into your evidence when you read them. Each client has different things to share."}]},
     {title: "Look after the artist", actions: [{name: "Chat with her", cost: "1 action", effect: "Keeping her company helps her relax, and she\'ll send files when she has them. She\'s offline in the morning."}, {name: "Order takeout", cost: "Money + 1 action", effect: "A drink or a hot meal eases her stress. Each item has a different price and effect."}]},
     {title: "Respond and prove it", actions: [{name: "Reply to comments, post a statement", cost: "1 action", effect: "Thanking supporters wins goodwill and evidence is more convincing; arguing with nothing to show, or responding rashly, can invite more doubt."}, {name: "Make a process video", cost: "2 actions if you agree", effect: "Ask in MiChat, hear how long it takes, then decide. Saying no posts nothing and costs nothing."}]},
@@ -1840,11 +2280,11 @@ function wxThread(k){
   const preview = touring ? tutorialSteps()[S.tutorial.step].decision : null;
   const messages = (touring ? S.chat[k].slice() : S.chat[k].slice(0, S.chatVisible[k])).filter(m => !(phase === "outro" && m.type === "guide"));
   if (preview) messages.push({who: "her", text: preview === "wager" ? "A livestream wager would stress me out. Are you sure?" : "A video takes a while. Do you want me to make it now?"});
-  const rows = messages.map(m => {
+  const rows = v3DayLines(messages).map(m => {
     if (m.type === "sys") return `<div class="sys-line">${esc(m.text)}</div>`;
     const me = m.who === "me";
     let inner = `<div class="bub">${esc(m.text)}</div>`;
-    if (m.type === "card"){ const n = findNote(m.note); inner = `<button class="share-card" data-note="${esc(n.id)}">${pic(n.img)}<div>${esc(n.title)}<small>Open in Pinknote</small></div></button>`; }
+    if (m.type === "card"){ const n = findNote(m.note); inner = !n ? `<div class="bub">[Post]</div>` : `<button class="share-card" data-note="${esc(n.id)}">${pic(n.img)}<div>${esc(n.title)}<small>Open in Pinknote</small></div></button>`; }
     if (m.type === "pic") inner = `<div class="pic-msg">${evidenceMedia({id: m.ev, ...EVIDENCE[m.ev]})}</div>`;
     if (m.type === "pay") inner = m.scriptText ? `<div class="pay-card">${esc(m.scriptText)}</div>` : `<div class="pay-card">$${m.amount}<br><small>${esc(m.text)}, received</small></div>`;
     if (m.type === "guide") inner = actionGuide();
@@ -1857,6 +2297,7 @@ function wxThread(k){
     if(S.finale)actions=finaleThreadActions(k);
     else if(S.pendingAction?.type==="scriptChoice")actions=scriptChoiceButtons();
     else if (k === "artist" && decision) actions = decisionButtons(decision);
+    else if (!S.pendingAction && k === "artist" && v3()) actions = v3ArtistActions();
     else if (!S.pendingAction && k === "artist"){
       const left = 3 - S.slot, required = CHARACTERS[S.char].livestreamBalance;
       const wagerBlocked = S.scheduleLivestream || S.day > 3 || S.money < required;
@@ -1907,6 +2348,13 @@ function wire(){
   q("[data-restart]", () => start());
   q("[data-title]", () => start());
   q("[data-finale]", b => finaleAct(b.dataset.finale));
+  q("[data-v3-topic]", b => { S.v3.openGroup = null; v3Start(b.dataset.v3Topic); });
+  q("[data-v3-group]", b => { S.v3.openGroup = b.dataset.v3Group; desk(); });
+  q("[data-v3-group-back]", () => { S.v3.openGroup = null; desk(); });
+  q("[data-v3-reply]", b => v3Reply(b.dataset.v3Reply, +b.dataset.v3Choice));
+  q("[data-v3-thread]", b => { const k = b.dataset.v3Thread; S.unreadChat[k] = 0; v3RevealSent(k); go(/^dm:/.test(k) ? "xhs" : "mhs", "thread", k); });
+  q("[data-dms]", () => go("xhs", "dms"));
+  q("[data-v3-live]", () => livestream());
 }
 
 /* ---- 行动与规则 ---- */
@@ -2042,15 +2490,16 @@ function consume(n,afterTime=null){
  let left=n,dayEnded=false;
  while(left>0){
   const available=3-S.slot;
-  if(left<available){S.slot+=left;left=0;break;}
+  if(left<available){for(let i=0;i<left;i++)v3SlotPassed();S.slot+=left;left=0;break;}
+  for(let i=0;i<available;i++)v3SlotPassed();
   left-=available;
   if(S.day===5){S.slot=2;dayEnded=true;break;}
-  S.day++;S.slot=0;newDay();
+  v3Night();S.day++;S.slot=0;newDay();
  }
  if(dayEnded){if(!afterTime)return vote();desk();return timeTransition(previousDay,()=>afterTime('vote'));}
  let nextScreen='';
  if(S.day===5&&S.scheduleLivestream&&!S.streamStarted&&actionAvailable('stream_start')){
-  if(afterTime){nextScreen='live';desk();}else livestream();
+  if(afterTime){nextScreen='live';desk();}else if(v3())v3StreamReady();else livestream();
  }else{
   if(S.day===5&&S.scheduleLivestream&&!S.streamStarted){S.scheduleLivestream=false;chatMsg('artist',{id:'livestream:insufficient-balance',who:'her',text:blockText('chat.live-no-balance','There\'s no longer enough money for the wager. We can\'t go ahead.')});note('Not enough balance before the stream, so the wager can\'t go ahead.');}
   if(finaleDue(previousDay)&&afterTime)nextScreen='finale';
@@ -2076,13 +2525,16 @@ function legacyNewDay(){
 
 /* ---- 直播：第五天画师当场作画（草稿 → 勾线 → 底色 → 塑造），玩家在限时内处理弹幕 ----
    规则（所有数值都在 LIVE_RULES，可以直接改来调手感）：
-   - 辱骂和质疑弹幕出现后有 window 秒可以反应：Agree（赞同）、Evidence（带证据反对）、Delete（删除，即单纯反对）。时间到了就去掉按钮，不能再操作。
+   - 弹幕流里的每条弹幕（支持、辱骂）出现后有 window 秒可以 Delete（D67 起没有 Agree，D65 起没有 Evidence）。时间到了就去掉按钮，不能再操作。
+   - 质疑弹幕（D65 起）是 SC（Super Chat）：不进下面的弹幕流，钉在弹幕栏顶部，没有时间限制，按钮是 Show evidence 和 Skip。
+     一次只钉一条：到点的质疑先排队，上一条回应完 scGap 秒后才出下一条。回应后结果在顶部停留 scLinger 秒再移除。
    - 弹幕出现间隔（gaps）略短于反应时间，所以弹幕会叠在一起。
    - 结算过的弹幕只去掉按钮，样子不变，留在弹幕栏里被新弹幕往上顶，顶出弹幕栏顶端才移除。只有被删除的弹幕会马上消失。
-   - 支持：只是气氛，没有按钮，也不结算，不影响任何数值。
-   - 辱骂：要 Delete，删掉时画师压力小幅下降。Agree、Evidence 或超时，画师压力大幅上升，计 1 次未成功回应。
-   - 质疑：要用相关的证据反驳，成功时舆论上升。证据不相关、Agree、Delete 或超时，立刻结算舆论大幅下降，计 1 次未成功回应。
-   - 点 Evidence 后，证据栏盖在直播画面上，选证据期间时间放慢到 focus 倍。质疑弹幕里的关键词高亮，证据卡片上有对应的标签；按 1–7 直接选，Esc 取消。
+   - 支持：不该删。删掉舆论小幅下降（supportDeleted），不计未成功回应；不删就超时安静结算，没有效果。
+   - 辱骂：要 Delete，删掉时画师压力小幅下降。超时没删，画师压力大幅上升，计 1 次未成功回应。
+   - 质疑（SC）：用相关的证据反驳，成功时舆论上升。证据不相关或 Skip：这条 SC 结束，不扣分，也不计未成功回应（只是没拿到加分）。一条证据都没有时只有 Skip。
+     四个阶段画完以后如果还有没出完或没回应的 SC，直播等玩家把它们都处理完才结束。
+   - 点 Show evidence 后，证据栏盖在直播画面上。时间不放慢（D65）：弹幕照常出现，辱骂弹幕照常计时，可以一边开着证据栏一边删辱骂弹幕。质疑弹幕里的关键词高亮，证据卡片上有对应的标签；按 1–7 直接选，Esc 取消。
    - 未成功回应超过 maxMisses 次、舆论降到 0、或压力升到 100：直播立刻失败，弹幕淹没屏幕。
    - 四个阶段画完、所有弹幕都结算后，直播成功。
    - 直播的结局不经过社区投票，先看直播成功还是失败，再按数值分（liveEnding）：
@@ -2091,11 +2543,14 @@ function legacyNewDay(){
      直播的结局页不显示舆论和压力条。
    旧版直播用的 chat.live.1–3 剧本和 live_* Action 数值，新版直播不再使用。 */
 const LIVE_RULES = {
-  window: 12,                    // 每条弹幕的反应时间（秒）
+  window: 12,                    // 辱骂弹幕的反应时间（秒）。质疑弹幕是 SC，没有时间限制（D65）
   gaps: [2, 2, 2, 2],            // 四个阶段的弹幕出现间隔（秒），比反应时间短，弹幕会叠起来；画画的速度也跟着它走（每阶段时长 = 弹幕数 × 间隔）
-  focus: 0.3,                    // 选证据时时间流速的倍数
+  scLinger: 1.7,
+  scGap: 3,
+  scAmounts: [5, 10, 20, 10, 30, 20, 50],                    // D65：scLinger 是 SC 回应后结果在顶部停留几秒再移除（CSS 的 sc-out 从 1.2 秒开始淡出）；scGap 是上一条 SC 回应完到下一条出现的间隔（秒）；scAmounts 是每条 SC 按出现顺序显示的金额，只是样子，不影响数值
   maxMisses: 5,                  // 未成功回应超过这个次数就失败
-  deleted: {stress: -2},         // 删掉辱骂弹幕
+  deleted: {stress: -2},
+  supportDeleted: {opinion: -3}, // D67：删掉支持者的弹幕         // 删掉辱骂弹幕
   abuse: {stress: 6},            // 辱骂弹幕没删掉
   doubt: {opinion: -6},
   refuted: {opinion: 4},
@@ -2109,26 +2564,26 @@ const LIVE_W = 1420, LIVE_H = 746;
 const LIVE_DANMAKU = [
   {stage: 0, type: "support", who: "pastelpaws", text: "Iris is live!! Rooting for you"},
   {stage: 0, type: "abuse", who: "anon_81723", text: "Fraud. Just admit it already."},
-  {stage: 0, type: "doubt", who: "pencil_detective", text: "This sketch looks nothing like her old work. Show us a sketch from before the commission.", mark: ["a sketch from before the commission"], evidence: ["e1", "e3"]},
+  {stage: 0, type: "doubt", who: "pencil_detective", text: "This sketch looks nothing like her old work. Show us a sketch from before the commission.", mark: ["a sketch from before the commission"], evidence: ["e1", "e3", "e5"]},
   {stage: 0, type: "support", who: "nyx_draws", text: "Love how loose her gesture lines are"},
-  {stage: 0, type: "doubt", who: "skeptic_sam", text: "She could have practised this exact pose for days before going live.", mark: ["practised this exact pose", "before going live"], evidence: ["livestream-announcement"]},
+  {stage: 0, type: "doubt", who: "skeptic_sam", text: "She could have practised this exact pose for days before going live.", mark: ["practised this exact pose", "before going live"], evidence: ["livestream-announcement", "e4", "e5"]},
   {stage: 0, type: "abuse", who: "realtalk_99", text: "Nobody wants to watch a prompt-typer pretend to draw."},
   {stage: 1, type: "support", who: "honest_bystander", text: "These lines are so satisfying to watch"},
-  {stage: 1, type: "doubt", who: "linewatcher", text: "Lines this clean on the first pass? She's tracing something off-screen.", mark: ["Lines this clean", "tracing"], evidence: ["e4", "e3"]},
+  {stage: 1, type: "doubt", who: "linewatcher", text: "Lines this clean on the first pass? She's tracing something off-screen.", mark: ["Lines this clean", "tracing"], evidence: ["e4", "e3", "e5"]},
   {stage: 1, type: "abuse", who: "xx_truth_xx", text: "Your art is soulless garbage, AI or not."},
   {stage: 1, type: "support", who: "tea_and_toast", text: "The tail curl!! So cute"},
   {stage: 1, type: "abuse", who: "anon_81723", text: "Log off forever, fraud."},
-  {stage: 1, type: "doubt", who: "receipts_only", text: "Why trust a stream? She could have an AI image open on a second screen.", mark: ["Why trust a stream?"], evidence: ["livestream-announcement"]},
+  {stage: 1, type: "doubt", who: "receipts_only", text: "Why trust a stream? She could have an AI image open on a second screen.", mark: ["Why trust a stream?"], evidence: ["livestream-announcement", "e3", "e4"]},
   {stage: 2, type: "support", who: "pixelpudding", text: "That cushion pink is perfect"},
   {stage: 2, type: "abuse", who: "realtalk_99", text: "Cry more. Everyone knows you cheated."},
   {stage: 2, type: "support", who: "moth_sketches", text: "Flatting is my favourite part honestly"},
-  {stage: 2, type: "doubt", who: "colorcheck", text: "Those flat colours look sampled straight from an AI image. Where did the palette come from?", mark: ["flat colours", "palette"], evidence: ["e3", "e5"]},
+  {stage: 2, type: "doubt", who: "colorcheck", text: "Those flat colours look sampled straight from an AI image. Where did the palette come from?", mark: ["flat colours", "palette"], evidence: ["e3", "e5", "e4"]},
   {stage: 2, type: "abuse", who: "grumpyfrog", text: "Imagine needing a whole stream to fake being an artist."},
   {stage: 2, type: "support", who: "sunny_side", text: "You've got this, Iris"},
   {stage: 3, type: "support", who: "pastelpaws", text: "The shading is coming together!!"},
-  {stage: 3, type: "doubt", who: "kittyOWO", text: "Same as the commission: she renders the face in way more detail than the body. Classic AI.", mark: ["renders the face in way more detail"], evidence: ["e5", "e4"]},
+  {stage: 3, type: "doubt", who: "kittyOWO", text: "Same as the commission: she renders the face in way more detail than the body. Classic AI.", mark: ["renders the face in way more detail"], evidence: ["e5", "e4", "e3", "e8"]},
   {stage: 3, type: "abuse", who: "xx_truth_xx", text: "Talentless. Stop wasting everyone's time."},
-  {stage: 3, type: "doubt", who: "ilovePikachu", text: "Drawing live today doesn't prove how the original commission was made.", mark: ["how the original commission was made"], evidence: ["e2", "e3", "e4"]},
+  {stage: 3, type: "doubt", who: "ilovePikachu", text: "Drawing live today doesn't prove how the original commission was made.", mark: ["how the original commission was made"], evidence: ["e2", "e3", "e4", "e1"]},
   {stage: 3, type: "support", who: "quietlurker", text: "She really just drew that live. I'm convinced."},
   {stage: 3, type: "abuse", who: "grumpyfrog", text: "Still a fraud. Unfollowed."}
 ];
@@ -2140,7 +2595,11 @@ const LIVE_EV = {
   e4: {short: "Speedpaint video", tags: ["Commission", "Line art", "Rendering"]},
   e5: {short: "Pudding's records", tags: ["Past orders", "Colours", "Rendering"], doc: "Pudding", tone: "var(--title)"},
   e6: {short: "Lime's records", tags: ["Client worry"], doc: "Lime", tone: "var(--tile-chat)"},
-  "livestream-announcement": {short: "Stream rules", tags: ["Stream setup", "Agreed in advance"], doc: "Rules", tone: "var(--tile-mhs)"}
+  "livestream-announcement": {short: "Stream rules", tags: ["Stream setup", "Agreed in advance"], doc: "Rules", tone: "var(--tile-mhs)"},
+  /* v3 剧本的证据（D58）：e9 是配色参考的游戏截图，那款游戏的美术可能是 AI，不能拿来反驳「配色来自 AI 图」；e10 是 @ilovePikachu 的旧帖，只说明两人有旧怨，证据说明里写明它说明不了约稿怎么画的，所以也不能反驳任何质疑。 */
+  e8: {short: "Roast duck ref", tags: ["Reference", "Body"], doc: "Duck", tone: "var(--tile-xhs)"},
+  e9: {short: "Game screenshots", tags: ["Reference", "Otome game"], doc: "Game", tone: "var(--tile-chat)"},
+  e10: {short: "His old post", tags: ["Accuser", "Old grudge"], doc: "Old post", tone: "var(--title)"}
 };
 const FLOOD_SHOUTS = ["FRAUD", "AI!!", "LIAR", "prove it", "fake", "unfollowed", "?????", "admit it", "busted", "AI AI AI", "lol", "shame", "log off", "cheater", "liar liar", "FAKE"];
 /* 直播画面：Iris 当场画的四张阶段图（草稿、勾线、底色、塑造），图存在 IMG 里。
@@ -2176,7 +2635,7 @@ function liveSchedule(){
 }
 function newLive(){
   return {...liveSchedule(), t: 0, clock: 0, next: 0, items: [], seq: 0, misses: 0, pick: 0, paused: false, over: false, finished: false, fail: "",
-    viewers: 1180, viewerTick: 0, showEvidence: false, log: "Iris is live. Reply to each comment before it locks.",
+    viewers: 1180, viewerTick: 0, showEvidence: false, log: "Iris is live. Answer Super Chats with evidence. Delete abuse.",
     startStats: {po: S.po, stress: S.stress}};
 }
 function livestream(){
@@ -2193,7 +2652,7 @@ function renderLive(){
       <div class="live-canvas"><div class="live-art" role="img" aria-label="Iris's drawing in progress">${LIVE_FRAMES.map((k, i) => `<img data-s="${i}" src="${IMG[k]}" alt="">`).join("")}<span class="live-brush" aria-hidden="true" hidden></span></div><div class="live-webcam" aria-hidden="true"><img src="${AVATARS.artist}" alt=""><span>Iris</span></div></div></div>
     <div class="live-stages" aria-hidden="true">${LIVE_STAGES.map((n, i) => `<div class="ls" data-s="${i}"><span>${esc(n)}</span><i></i></div>`).join("")}</div>
     <div class="live-status"><span class="live-clock" id="live-clock"></span><span class="grow" id="live-log" role="status" aria-live="polite"></span></div>
-    <div class="lwin live-chat"><div class="lbar"><span class="grow">Chat</span><small>Agree · Evidence · Delete</small>${ctl}</div><div class="live-feed" id="live-feed" aria-live="polite"></div></div>
+    <div class="lwin live-chat"><div class="lbar"><span class="grow">Chat</span><small>Delete abuse only</small>${ctl}</div><div class="live-sc" id="live-sc" aria-live="polite"></div><div class="live-feed" id="live-feed" aria-live="polite"></div></div>
     <div class="live-tray" id="live-tray"></div>
     <div class="live-date"><div class="ld-main"><b>Day 5</b></div><div class="ld-slot"><span>Streaming…</span></div><div class="ld-stage"><span id="live-stage-name"></span><span class="ld-pips" id="live-pips"></span></div></div>
     <div class="live-tools"><button class="btn" data-live="settings">Settings</button><button class="btn" data-live="evidence">Evidence <span id="live-ev-count"></span></button></div>
@@ -2227,6 +2686,8 @@ function liveClick(event){
   if (r === "counter") return openPick(it);
   if (r === "cancel") return closePick(true);
   if (r === "use") return resolveDanmaku(it, "counter", b.dataset.ev);
+  if (r === "skip") return resolveDanmaku(it, "skip");
+  if (it.sc) return;
   if (r === "agree" || r === "delete") return resolveDanmaku(it, r);
 }
 /* 打开证据栏：时间放慢，证据栏盖在直播画面上。再点一次同一条弹幕的 Evidence 就关掉。 */
@@ -2236,14 +2697,14 @@ function openPick(it){
   const prev = L.items.find(x => x.id === L.pick);
   if (prev) prev.rev++;
   L.pick = it.id; it.rev++;
-  L.log = "Time slows down while you pick evidence.";
+  L.log = it.sc ? "Find the evidence that answers this Super Chat." : "Pick a piece of evidence.";
   renderLiveChat();
 }
 function closePick(refocus){
   const L = S.live, it = L.items.find(x => x.id === L.pick);
   L.pick = 0;
   if (it) it.rev++;
-  L.log = "Back to normal speed.";
+  L.log = "Back to the chat.";
   renderLiveChat();
   if (refocus && it) liveDom?.root.querySelector(`[data-dm="${it.id}"] [data-r="counter"]`)?.focus({preventScroll: true});
 }
@@ -2254,7 +2715,7 @@ function bindLiveKeys(){
     const L = S?.live;
     if (!L || S.screen !== "live" || !liveDom?.root.isConnected || !L.pick || L.paused || L.over || event.ctrlKey || event.metaKey || event.altKey) return;
     if (event.key === "Escape"){ event.preventDefault(); return closePick(true); }
-    const n = Number(event.key), it = L.items.find(x => x.id === L.pick);
+    const n = event.key === "0" ? 10 : Number(event.key), it = L.items.find(x => x.id === L.pick);
     if (it && Number.isInteger(n) && n >= 1 && n <= S.evidence.length){ event.preventDefault(); resolveDanmaku(it, "counter", S.evidence[n - 1].id); }
   });
 }
@@ -2277,22 +2738,33 @@ function startLiveLoop(){
 function liveTick(dt){
   const L = S.live;
   L.clock += dt;
-  L.t += dt * (L.pick ? LIVE_RULES.focus : 1);
+  L.t += dt;   // D65：选证据时不再放慢，弹幕照常出现
   let changed = false;
   while (L.next < L.plan.length && L.plan[L.next].at <= L.t){
     const def = L.plan[L.next++];
     // 支持弹幕一出现就是结算完的样子：没有按钮，也没有效果。
-    L.items.push({id: ++L.seq, def, until: L.t + LIVE_RULES.window, state: def.type === "support" ? "done" : "active", ok: true, rev: 0, doneAt: L.clock});
+    // D65：质疑弹幕是 SC，先进队列（scQueue），见下面
+    if (def.type === "doubt"){ (L.scQueue = L.scQueue || []).push(def); continue; }
+    L.items.push({id: ++L.seq, def, until: L.t + LIVE_RULES.window, state: "active", ok: true, rev: 0, doneAt: L.clock});
+    changed = true;
+  }
+  // D65：SC 一次只钉一条，没有时间限制（until 为 Infinity）。上一条回应完 scGap 秒后才出下一条；amt 是显示的金额。
+  if (L.scQueue?.length && !L.items.some(it => it.sc && it.state === "active") && L.clock - (L.scLast ?? -Infinity) >= LIVE_RULES.scGap){
+    const def = L.scQueue.shift(), n = (L.scSeen = (L.scSeen || 0) + 1);
+    L.items.push({id: ++L.seq, def, sc: true, amt: LIVE_RULES.scAmounts[(n - 1) % LIVE_RULES.scAmounts.length], until: Infinity, state: "active", ok: true, rev: 0, doneAt: L.clock});
     changed = true;
   }
   for (const it of L.items){
     if (it.state === "active" && L.t >= it.until){ resolveDanmaku(it, "timeout", "", true); changed = true; if (L.over) return; }
   }
-  const kept = L.items.filter(it => it.state !== "gone" || L.clock - it.doneAt < LIVE_RULES.fade);
+  const kept = L.items.filter(it => it.sc ? it.state === "active" || L.clock - it.doneAt < LIVE_RULES.scLinger : it.state !== "gone" || L.clock - it.doneAt < LIVE_RULES.fade);
   if (kept.length !== L.items.length){ L.items = kept; changed = true; }
   L.viewerTick += dt;
   if (L.viewerTick >= 1){ L.viewerTick = 0; L.viewers = Math.max(400, L.viewers + Math.round(Math.random() * 30 - 8)); }
-  if (L.next >= L.plan.length && L.t >= L.end && !L.items.some(it => it.state === "active")){
+  if (L.next >= L.plan.length && L.t >= L.end && !L.scWait && (L.scQueue?.length || L.items.some(it => it.sc && it.state === "active"))){
+    L.scWait = true; L.log = "The drawing is done. Answer the last Super Chats to wrap up."; changed = true;
+  }
+  if (L.next >= L.plan.length && L.t >= L.end && !L.scQueue?.length && !L.items.some(it => it.state === "active")){
     L.finished = true; L.log = "The drawing is finished. The stream wraps up."; changed = true;
   }
   if (changed) renderLiveChat();
@@ -2311,7 +2783,13 @@ function liveEffect(change){
 function resolveDanmaku(it, how, evidenceId = "", quiet = false){
   const L = S.live, d = it.def, used = S.evidence.find(e => e.id === evidenceId), name = used ? liveEv(used).short : "evidence";
   let ok = true, label = "", log = "";
-  if (d.type === "support") return;
+  if (d.type === "support"){
+    // D67：支持弹幕也能删：删了扣舆论，不计未成功回应；不删就超时安静结算，没有效果。
+    ok = how !== "delete";
+    if (!ok) liveEffect(LIVE_RULES.supportDeleted);
+    label = ok ? "Kept" : "Deleted a supporter";
+    log = ok ? L.log : "Deleting a supporter's comment looked bad.";
+  } else
   if (d.type === "abuse"){
     ok = how === "delete";
     liveEffect(ok ? LIVE_RULES.deleted : LIVE_RULES.abuse);
@@ -2319,13 +2797,14 @@ function resolveDanmaku(it, how, evidenceId = "", quiet = false){
     log = ok ? "Deleted an abusive comment before Iris saw it. She breathes a little easier." : how === "agree" ? "Agreeing with the abuse hurt Iris." : how === "counter" ? "Arguing with a troll only kept it going. Iris saw everything." : "An abusive comment got through. Iris saw it.";
   } else {
     ok = how === "counter" && (d.evidence || []).includes(evidenceId);
-    liveEffect(ok ? LIVE_RULES.refuted : LIVE_RULES.doubt);
-    label = ok ? "Refuted" : {agree: "Backfired", delete: "Looked shady", counter: "Wrong evidence", timeout: "Unanswered"}[how];
-    log = ok ? `Answered with: ${name}.` : how === "counter" ? `${name} doesn't answer this question.` : how === "agree" ? "Agreeing with the doubt made it look true." : how === "delete" ? "Deleting a fair question looked like hiding something." : "A doubt went unanswered.";
+    liveEffect(ok ? LIVE_RULES.refuted : it.sc ? null : LIVE_RULES.doubt);   // D65：SC 答不上来不扣分
+    label = ok ? "Refuted" : {agree: "Backfired", delete: "Looked shady", counter: "Wrong evidence", timeout: "Unanswered", skip: "Skipped"}[how];
+    log = ok ? `Answered with: ${name}.` : how === "counter" ? `${name} doesn't answer this question.` : how === "agree" ? "Agreeing with the doubt made it look true." : how === "delete" ? "Deleting a fair question looked like hiding something." : how === "skip" ? "Skipped a Super Chat. No harm done." : "A doubt went unanswered.";
   }
-  if (!ok) L.misses += 1;
+  if (!ok && !it.sc && d.type !== "support") L.misses += 1;   // D65：SC 答不上来不计未成功回应
+  if (it.sc) L.scLast = L.clock;
   if (L.pick === it.id) L.pick = 0;
-  Object.assign(it, {state: how === "delete" ? "gone" : "done", ok, label, doneAt: L.clock});
+  Object.assign(it, {state: how === "delete" ? "gone" : "done", ok, label, doneAt: L.clock, usedEv: evidenceId});
   it.rev++;
   L.log = log;
   if (S.stress >= 100) return failLive("stress");
@@ -2333,47 +2812,61 @@ function resolveDanmaku(it, how, evidenceId = "", quiet = false){
   if (L.misses > LIVE_RULES.maxMisses) return failLive("misses");
   if (!quiet) renderLiveChat();
 }
+/* D65：钉在弹幕栏顶部的 SC（质疑弹幕）。没有时间限制，只能用证据回应；回应后显示结果，停留 scLinger 秒后移除。 */
+function scMarkup(it, picking){
+  const d = it.def, head = `<div class="sc-head">${avatarOf(d.who)}<span class="sc-who">${esc(d.who)}</span><span class="sc-amt">$${it.amt}</span></div><p class="sc-text">${markText(d.text, d.mark)}</p>`;
+  if (it.state !== "active"){
+    const used = it.usedEv ? S.evidence.find(e => e.id === it.usedEv) : null;
+    return `${head}<span class="sc-result">${it.ok ? `Answered with: ${esc(used ? liveEv(used).short : "evidence")}` : used ? `${esc(liveEv(used).short)} doesn't answer this. No harm done.` : "Skipped."}</span>`;
+  }
+  if (picking) return `${head}<div class="dm-acts"><span class="dm-wait">Picking evidence…</span><button class="dm-btn" data-r="cancel">Cancel</button></div>`;
+  return `${head}<div class="dm-acts">${S.evidence.length ? '<button class="dm-btn" data-r="counter">Show evidence</button>' : ""}<button class="dm-btn" data-r="skip">Skip</button></div>`;
+}
 function danmakuMarkup(it, picking){
   const d = it.def, head = `${avatarOf(d.who)}<div class="dm-body"><div class="dm-who">${esc(d.who)}</div><p class="dm-text">${markText(d.text, d.mark)}</p>`;
   if (it.state !== "active") return `${head}</div>`;
   if (picking) return `${head}<div class="dm-acts"><span class="dm-wait">Picking evidence…</span><button class="dm-btn" data-r="cancel">Cancel</button></div></div>`;
-  const has = S.evidence.length > 0;
-  return `${head}<div class="dm-acts"><button class="dm-btn" data-r="agree">Agree</button><button class="dm-btn" data-r="counter"${has ? "" : ' disabled title="You haven\'t collected any evidence."'}>Evidence</button><button class="dm-btn" data-r="delete">Delete</button></div></div>`;
+  // D65：辱骂弹幕只有 Agree 和 Delete，没有 Evidence 按钮（质疑弹幕都变成了 SC）
+  return `${head}<div class="dm-acts"><button class="dm-btn" data-r="delete">Delete</button></div></div>`;
 }
 function trayMarkup(it){
   const d = it.def, n = S.evidence.length;
-  return `<div class="lwin tray-win" role="dialog" aria-labelledby="tray-title"><div class="lbar"><span class="grow" id="tray-title">Show evidence on stream</span><span class="tray-slow">Slow motion</span></div>
+  return `<div class="lwin tray-win" role="dialog" aria-labelledby="tray-title"><div class="lbar"><span class="grow" id="tray-title">Show evidence on stream</span>${it.sc ? `<span class="tray-slow">Super Chat · $${it.amt}</span>` : ""}</div>
     <div class="tray-q">${avatarOf(d.who)}<div><div class="dm-who">Replying to ${esc(d.who)}</div><p>${markText(d.text, d.mark)}</p></div></div>
-    <div class="tray-grid">${S.evidence.map((e, i) => `<button class="ev-card" data-r="use" data-ev="${esc(e.id)}" title="${esc(e.title)} · From: ${esc(e.from || "")}">${liveThumb(e)}<kbd>${i + 1}</kbd><b>${esc(liveEv(e).short)}</b>${liveTags(e)}</button>`).join("")}</div>
-    <div class="tray-foot"><span>Match the highlighted words to the tags. Press 1–${n} to pick, Esc to cancel.</span><button class="dm-btn" data-r="cancel">Cancel</button></div></div>`;
+    <div class="tray-grid">${S.evidence.map((e, i) => `<button class="ev-card" data-r="use" data-ev="${esc(e.id)}" title="${esc(e.title)} · From: ${esc(e.from || "")}">${liveThumb(e)}${i < 10 ? `<kbd>${(i + 1) % 10}</kbd>` : ""}<b>${esc(liveEv(e).short)}</b>${liveTags(e)}</button>`).join("")}</div>
+    <div class="tray-foot"><span>Match the highlighted words to the tags. Press ${n > 9 ? "1–9 or 0" : "1–" + n} to pick, Esc to cancel.</span><button class="dm-btn" data-r="cancel">Cancel</button></div></div>`;
 }
 /* 弹幕栏只往上顶：结算过的弹幕顶出弹幕栏顶端、再往上超过一个弹幕栏的高度后才从列表里移除（留一段余量，删掉下面的弹幕时上面的会滑回来）。 */
 function pruneFeed(L, feed){
   let drop = 0;
-  for (const it of L.items){
+  const list = L.items.filter(it => !it.sc);   // D65：SC 不在弹幕栏里，不参与修剪
+  for (const it of list){
     if (it.state !== "done") break;
     const n = feed.querySelector(`[data-dm="${it.id}"]`);
-    if (n && n.offsetTop + n.offsetHeight > -feed.clientHeight && L.items.length - drop <= LIVE_RULES.keep) break;
+    if (n && n.offsetTop + n.offsetHeight > -feed.clientHeight && list.length - drop <= LIVE_RULES.keep) break;
     drop++;
   }
   if (!drop) return;
-  L.items.splice(0, drop).forEach(it => feed.querySelector(`[data-dm="${it.id}"]`)?.remove());
+  const gone = new Set(list.slice(0, drop));
+  L.items = L.items.filter(it => !gone.has(it));
+  gone.forEach(it => feed.querySelector(`[data-dm="${it.id}"]`)?.remove());
 }
 function renderLiveChat(){
   const L = S?.live, root = liveDom?.root;
   if (!L || !root) return;
-  const feed = root.querySelector("#live-feed"), nodes = new Map([...feed.children].map(n => [n.dataset.dm, n]));
+  const feed = root.querySelector("#live-feed"), pinned = root.querySelector("#live-sc"), nodes = new Map([...feed.children, ...(pinned ? pinned.children : [])].map(n => [n.dataset.dm, n]));
   const flip = liveReduced() ? null : new Map([...feed.children].map(n => [n, n.offsetTop]));
   for (const it of L.items){
     let n = nodes.get(String(it.id));
-    if (!n){ n = document.createElement("article"); n.className = "dm"; n.dataset.dm = it.id; feed.appendChild(n); }
+    if (!n){ n = document.createElement("article"); n.className = it.sc ? "sc" : "dm"; n.dataset.dm = it.id; (it.sc && pinned ? pinned : feed).appendChild(n); }
     nodes.delete(String(it.id));
     if (n.dataset.rev !== String(it.rev)){
       const picking = it.id === L.pick;
       n.dataset.rev = it.rev;
-      n.innerHTML = danmakuMarkup(it, picking);
+      n.innerHTML = it.sc ? scMarkup(it, picking) : danmakuMarkup(it, picking);
       n.classList.toggle("picking", picking);
       n.classList.toggle("out", it.state === "gone");
+      if (it.sc){ n.classList.toggle("ok", it.state === "done" && it.ok); n.classList.toggle("bad", it.state === "done" && !it.ok); }
     }
   }
   nodes.forEach(n => n.remove());
@@ -2383,17 +2876,17 @@ function renderLiveChat(){
     if (Math.abs(dy) > 1) n.animate([{transform: `translateY(${dy}px)`}, {transform: "none"}], {duration: 280, easing: "cubic-bezier(.2,.8,.3,1)"});
   });
   pruneFeed(L, feed);
-  root.classList.toggle("slow", !!L.pick);
+  root.classList.remove("slow");   // D65：选证据时不再放慢，也不再把其他弹幕调暗
   root.querySelector("#live-meters").innerHTML = meters();
   const max = LIVE_RULES.maxMisses;
   root.querySelector("#live-misses").innerHTML = `<div class="lm-top"><span>Unanswered</span><span>${L.misses} / ${max}</span></div>
     <div class="lm-pips">${Array.from({length: max}, (_, i) => `<i class="${i < L.misses ? "on" : ""}"></i>`).join("")}</div>
-    <p class="lm-note">${L.misses >= max ? "One more and the chat takes over." : "Answer doubts with evidence. Delete abuse."}</p>`;
+    <p class="lm-note">${L.misses >= max ? "One more and the chat takes over." : "Delete abuse, not supporters. Answer Super Chats with evidence."}</p>`;
   const evKey = `${L.showEvidence}:${S.evidence.map(e => e.id).join(",")}`;
   if (evKey !== liveDom.evKey){
     liveDom.evKey = evKey;
     root.querySelector("#live-evidence").innerHTML = L.showEvidence ? `<div class="lev-top"><b>Evidence</b><button class="lev-x" data-live="evidence" aria-label="Close evidence">×</button></div>
-      ${S.evidence.length ? S.evidence.map((e, i) => `<div class="lev-item" title="${esc(e.title)} · From: ${esc(e.from || "")}">${liveThumb(e)}<div class="lev-text"><b><kbd>${i + 1}</kbd>${esc(liveEv(e).short)}</b>${liveTags(e)}</div></div>`).join("") : "<p>You haven't collected any evidence.</p>"}` : "";
+      ${S.evidence.length ? S.evidence.map((e, i) => `<div class="lev-item" title="${esc(e.title)} · From: ${esc(e.from || "")}">${liveThumb(e)}<div class="lev-text"><b>${i < 10 ? `<kbd>${(i + 1) % 10}</kbd>` : ""}${esc(liveEv(e).short)}</b>${liveTags(e)}</div></div>`).join("") : "<p>You haven't collected any evidence.</p>"}` : "";
   }
   root.querySelector("#live-ev-count").textContent = `(${S.evidence.length})`;
   root.querySelector("#live-log").textContent = L.log;
@@ -2873,7 +3366,7 @@ function ending(n, opts = {}){
   stopActionFlow();S.screen="ending";
   closeModal();
   $app.innerHTML = `<div class="win center"><div class="bar">Ending</div><div class="body">
-    <div class="stack"><p class="muted">Ending 0${n}</p><h1>${esc(blockText("system.ending."+n,ENDINGS[n]))}</h1>${opts.hideMeters ? "" : meters()}
+    <div class="stack"><p class="muted">Ending 0${n}</p>${endingTitle(n)}${opts.hideMeters ? "" : meters()}
     <div class="row"><button class="btn primary" id="go">End game</button></div></div></div></div>`;
   document.getElementById("go").onclick = start;
 }
